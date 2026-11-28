@@ -2,6 +2,8 @@ import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
 import { enrichWithDescriptions } from './descriptions';
+import { eventSlug } from '../lib/slug';
+import { todayJst } from '../lib/freshness';
 
 const BASE_URL = 'https://www.city.wako.lg.jp';
 const START_URL = 'https://www.city.wako.lg.jp/event_calendar.html';
@@ -15,6 +17,7 @@ interface Event {
     source: string;
     imageUrl?: string | null;
     description?: string | null;
+    firstSeenAt?: string | null;
 }
 
 async function crawl() {
@@ -622,6 +625,39 @@ async function crawl() {
 
         // 公式ページから説明文を取得して付与（詳細ページ表示用）
         await enrichWithDescriptions(allEvents);
+
+        // 新着判定用に firstSeenAt を付与する。
+        // 前回の events.json に存在したイベントは元の firstSeenAt を引き継ぎ、
+        // 前回ファイルに slug 自体が無かった新規イベントにだけ今日の日付を付ける。
+        // （前回ファイルにあって firstSeenAt が無いイベントは付けない＝一斉に新着化しない）
+        try {
+            if (fs.existsSync(OUTPUT_FILE)) {
+                const prev = JSON.parse(fs.readFileSync(OUTPUT_FILE, 'utf8')) as Event[];
+                if (Array.isArray(prev) && prev.length > 0) {
+                    const prevSlugs = new Set<string>();
+                    const prevFirstSeen = new Map<string, string>();
+                    for (const p of prev) {
+                        const s = eventSlug(p);
+                        prevSlugs.add(s);
+                        if (p.firstSeenAt) prevFirstSeen.set(s, p.firstSeenAt);
+                    }
+                    const today = todayJst();
+                    let newCount = 0;
+                    for (const ev of allEvents) {
+                        const s = eventSlug(ev);
+                        if (prevFirstSeen.has(s)) {
+                            ev.firstSeenAt = prevFirstSeen.get(s);
+                        } else if (!prevSlugs.has(s)) {
+                            ev.firstSeenAt = today;
+                            newCount++;
+                        }
+                    }
+                    console.log(`firstSeenAt: ${newCount} new event(s) marked with ${today}.`);
+                }
+            }
+        } catch (e) {
+            console.error('Failed to merge firstSeenAt:', e);
+        }
 
         console.log(`Total events found: ${allEvents.length}`);
 

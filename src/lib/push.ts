@@ -32,6 +32,11 @@ export function pushConfigured(): boolean {
     );
 }
 
+// Redisだけ使えるか（閲覧数カウントなど、Pushキー不要の機能用）
+export function redisConfigured(): boolean {
+    return Boolean(redisUrl() && redisToken());
+}
+
 export function getRedis(): Redis {
     return new Redis({
         url: redisUrl()!,

@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { EventCard } from '@/components/EventCard';
 import { PushSubscribe } from '@/components/PushSubscribe';
 import { getGenres, getGenreIcon, type Event } from '@/lib/genreMapping';
+import { eventSlug } from '@/lib/slug';
 import { useBookmarks } from '@/hooks/useBookmarks';
 
 interface ClientPageProps {
@@ -17,6 +18,27 @@ export default function ClientPage({ events, intro }: ClientPageProps) {
     const [showBookmarkedOnly, setShowBookmarkedOnly] = useState<boolean>(false);
 
     const { bookmarkedUrls, toggleBookmark, isBookmarked } = useBookmarks();
+
+    // 人気イベント（詳細ページの閲覧数ランキング）
+    const [popularSlugs, setPopularSlugs] = useState<{ slug: string; views: number }[]>([]);
+    useEffect(() => {
+        fetch('/api/popular')
+            .then((res) => res.json())
+            .then((data) => {
+                if (Array.isArray(data?.items)) setPopularSlugs(data.items);
+            })
+            .catch(() => {
+                // 取得失敗時はセクションを出さない
+            });
+    }, []);
+
+    const popularEvents = useMemo(() => {
+        const bySlug = new Map(events.map((e) => [eventSlug(e), e]));
+        return popularSlugs
+            .map((item) => bySlug.get(item.slug))
+            .filter((e): e is Event => Boolean(e))
+            .slice(0, 8);
+    }, [events, popularSlugs]);
 
     // Get all available genres
     const allGenres = useMemo(() => getGenres(), []);
@@ -141,6 +163,26 @@ export default function ClientPage({ events, intro }: ClientPageProps) {
                             })}
                         </div>
                     </div>
+                )}
+
+                {/* 人気のイベント（閲覧数ランキング・デフォルト表示時のみ） */}
+                {!showBookmarkedOnly && selectedGenre === 'all' && !searchQuery && popularEvents.length >= 2 && (
+                    <section className="mb-12">
+                        <div className="mb-6 flex items-end justify-between border-b border-gray-200 pb-4">
+                            <h2 className="text-3xl font-light text-gray-900">人気のイベント</h2>
+                            <p className="text-sm text-gray-500 font-medium">よく見られている順</p>
+                        </div>
+                        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                            {popularEvents.map((event) => (
+                                <EventCard
+                                    key={`popular-${eventSlug(event)}`}
+                                    event={event}
+                                    isBookmarked={isBookmarked(event.url)}
+                                    onToggleBookmark={() => toggleBookmark(event.url)}
+                                />
+                            ))}
+                        </div>
+                    </section>
                 )}
 
                 {/* Results Count */}

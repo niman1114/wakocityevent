@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllEvents, getEventBySlug, eventSlug, validImageUrl } from '@/lib/events';
 import { getGenreIcon, type Event } from '@/lib/genreMapping';
+import { isNewEvent } from '@/lib/freshness';
+import { ViewTracker } from '@/components/ViewTracker';
 
 const SITE_URL = 'https://wakocityevent.vercel.app';
 
@@ -103,6 +105,7 @@ export default async function EventDetailPage({
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
+            <ViewTracker slug={slug} />
             <header className="bg-white border-b border-gray-100">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6 h-20 flex items-center">
                     <Link href="/" className="text-2xl font-bold tracking-tight text-gray-900">
@@ -118,8 +121,13 @@ export default async function EventDetailPage({
                     </Link>
                 </p>
 
-                <p className="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-2">
+                <p className="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-2 flex items-center gap-2">
                     {formatDate(event.date)}
+                    {isNewEvent(event) && (
+                        <span className="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wider">
+                            NEW
+                        </span>
+                    )}
                 </p>
                 <h1 className="text-3xl font-bold leading-snug text-gray-900 mb-6">
                     {event.title}

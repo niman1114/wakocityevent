@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { getGenreIcon } from '@/lib/genreMapping';
 import { eventSlug } from '@/lib/slug';
+import { isNewEvent } from '@/lib/freshness';
 
 interface EventProps {
     event: {
@@ -12,6 +13,7 @@ interface EventProps {
         source: string;
         genre?: string;
         imageUrl?: string | null;
+        firstSeenAt?: string | null;
     };
     isBookmarked: boolean;
     onToggleBookmark: () => void;
@@ -77,10 +79,15 @@ export const EventCard: React.FC<EventProps> = ({ event, isBookmarked, onToggleB
                         </span>
                     </div>
                 )}
-                <div className="absolute top-3 left-3">
+                <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5">
                     <span className="bg-white/90 backdrop-blur-sm text-gray-900 text-[10px] font-bold px-2 py-1 rounded shadow-sm uppercase tracking-wider">
                         {event.source}
                     </span>
+                    {isNewEvent(event) && (
+                        <span className="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm tracking-wider">
+                            NEW
+                        </span>
+                    )}
                 </div>
 
                 {/* Action Buttons */}
