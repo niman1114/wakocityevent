@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllEvents, getEventBySlug, eventSlug, validImageUrl } from '@/lib/events';
 import { getGenreIcon, type Event } from '@/lib/genreMapping';
-import { isNewEvent } from '@/lib/freshness';
+import { isNewEvent, todayJst } from '@/lib/freshness';
 import { ViewTracker } from '@/components/ViewTracker';
+import { StaticEventCard } from '@/components/StaticEventCard';
 
 const SITE_URL = 'https://wakocityevent.vercel.app';
 
@@ -42,19 +43,21 @@ export async function generateMetadata({
     const event = getEventBySlug(slug);
     if (!event) return {};
     const description = buildDescription(event);
+    const d = new Date(event.date.replace(/\//g, '-'));
+    const titleWithDate = `${event.title}（${d.getMonth() + 1}月${d.getDate()}日開催）`;
     return {
-        title: event.title,
+        title: titleWithDate,
         description,
         alternates: { canonical: `/events/${slug}` },
         openGraph: {
-            title: event.title,
+            title: `${titleWithDate} | 和光市のイベント情報`,
             description,
             url: `${SITE_URL}/events/${slug}`,
             type: 'article',
         },
         twitter: {
             card: 'summary_large_image',
-            title: event.title,
+            title: `${titleWithDate} | 和光市のイベント情報`,
             description,
         },
     };
@@ -98,6 +101,22 @@ export default async function EventDetailPage({
 
     const image = validImageUrl(event.imageUrl);
     const jsonLd = buildJsonLd(event, slug);
+
+    // 関連イベント: 同ジャンル優先 → 開催日が近い順で最大4件（開催前のみ）
+    const today = todayJst();
+    const baseTime = new Date(event.date.replace(/\//g, '-')).getTime();
+    const related = getAllEvents()
+        .filter((e) => eventSlug(e) !== slug && e.date.replace(/\//g, '-') >= today)
+        .sort((a, b) => {
+            const ga = a.genre === event.genre ? 0 : 1;
+            const gb = b.genre === event.genre ? 0 : 1;
+            if (ga !== gb) return ga - gb;
+            const da = Math.abs(new Date(a.date.replace(/\//g, '-')).getTime() - baseTime);
+            const db = Math.abs(new Date(b.date.replace(/\//g, '-')).getTime() - baseTime);
+            if (da !== db) return da - db;
+            return a.date.localeCompare(b.date);
+        })
+        .slice(0, 4);
 
     return (
         <main className="min-h-screen bg-gray-50 text-gray-900 font-sans">
@@ -166,7 +185,12 @@ export default async function EventDetailPage({
                         <div>
                             <dt className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">ジャンル</dt>
                             <dd className="text-base text-gray-900">
-                                {getGenreIcon(event.genre)} {event.genre}
+                                <Link
+                                    href={`/genre/${encodeURIComponent(event.genre)}`}
+                                    className="hover:text-gray-600 underline underline-offset-4 decoration-gray-300"
+                                >
+                                    {getGenreIcon(event.genre)} {event.genre}
+                                </Link>
                             </dd>
                         </div>
                     )}
@@ -204,6 +228,17 @@ export default async function EventDetailPage({
                 <p className="text-xs text-gray-400 text-center mt-3">
                     申し込み方法・会場・料金などの最新情報は公式サイトでご確認ください。
                 </p>
+
+                {related.length > 0 && (
+                    <section className="mt-14">
+                        <h2 className="text-xl font-bold text-gray-900 mb-6">関連イベント</h2>
+                        <div className="grid gap-6 sm:grid-cols-2">
+                            {related.map((e) => (
+                                <StaticEventCard key={eventSlug(e)} event={e} />
+                            ))}
+                        </div>
+                    </section>
+                )}
             </article>
 
             <footer className="max-w-3xl mx-auto px-4 sm:px-6 pb-12 text-center">

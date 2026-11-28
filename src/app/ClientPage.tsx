@@ -222,6 +222,20 @@ export default function ClientPage({ events, intro }: ClientPageProps) {
 
                 {/* Footer */}
                 <footer className="mt-24 pt-12 border-t border-gray-200 text-center pb-12">
+                    <nav className="mb-10">
+                        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4">ジャンル別に見る</p>
+                        <div className="flex flex-wrap justify-center gap-2">
+                            {allGenres.map((genre) => (
+                                <a
+                                    key={genre}
+                                    href={`/genre/${encodeURIComponent(genre)}`}
+                                    className="px-4 py-2 rounded-full text-xs font-medium bg-white text-gray-600 border border-gray-200 hover:bg-gray-100 hover:text-gray-900 transition-all"
+                                >
+                                    {getGenreIcon(genre)} {genre}
+                                </a>
+                            ))}
+                        </div>
+                    </nav>
                     <div className="mb-8">
                         <a href="/past" className="text-sm text-gray-500 hover:text-gray-900 transition-colors border-b border-transparent hover:border-gray-300 pb-0.5">
                             過去のイベントを見る
