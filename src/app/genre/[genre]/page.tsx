@@ -12,6 +12,15 @@ export function generateStaticParams() {
     return getGenres().map((genre) => ({ genre }));
 }
 
+// 本番では params が URL エンコードされたまま渡る場合があるため防御的にデコードする
+function decodeGenre(raw: string): string {
+    try {
+        return decodeURIComponent(raw);
+    } catch {
+        return raw;
+    }
+}
+
 function upcomingByGenre(genre: string): Event[] {
     const today = todayJst();
     return getAllEvents()
@@ -24,7 +33,7 @@ export async function generateMetadata({
 }: {
     params: Promise<{ genre: string }>;
 }): Promise<Metadata> {
-    const { genre } = await params;
+    const genre = decodeGenre((await params).genre);
     if (!getGenres().includes(genre)) return {};
     const description = `和光市で開催される${genre}のイベント一覧です。和光市公式・サンアゼリア・和光樹林公園・図書館など複数サイトから毎日自動収集した最新情報を、日付順にチェックできます。`;
     return {
@@ -50,7 +59,7 @@ export default async function GenrePage({
 }: {
     params: Promise<{ genre: string }>;
 }) {
-    const { genre } = await params;
+    const genre = decodeGenre((await params).genre);
     if (!getGenres().includes(genre)) notFound();
 
     const events = upcomingByGenre(genre);
