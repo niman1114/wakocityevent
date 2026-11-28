@@ -25,3 +25,27 @@ export async function getTopViewed(redis: Redis, limit: number): Promise<ViewCou
         .sort((a, b) => b.views - a.views)
         .slice(0, limit);
 }
+
+// 「人気」の条件: 閲覧数3回以上 かつ 1位の閲覧数の半分以上（相対的に多い）
+// アクセスが少ない初期は3回が下限として働き、増えてきたら相対基準が効く。
+export const POPULAR_MIN_VIEWS = 3;
+export const POPULAR_RELATIVE_RATIO = 0.5;
+export const POPULAR_LIMIT = 8;
+
+export async function getPopular(redis: Redis): Promise<ViewCount[]> {
+    const all = await redis.hgetall<Record<string, number | string>>(VIEWS_KEY);
+    if (!all) return [];
+    const counts = Object.entries(all)
+        .map(([slug, views]) => ({ slug, views: Number(views) || 0 }))
+        .filter((v) => v.views > 0);
+    if (counts.length === 0) return [];
+    const max = Math.max(...counts.map((c) => c.views));
+    const threshold = Math.max(
+        POPULAR_MIN_VIEWS,
+        Math.ceil(max * POPULAR_RELATIVE_RATIO)
+    );
+    return counts
+        .filter((c) => c.views >= threshold)
+        .sort((a, b) => b.views - a.views)
+        .slice(0, POPULAR_LIMIT);
+}
