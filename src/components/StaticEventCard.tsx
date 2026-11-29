@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { getGenreIcon, type Event } from '@/lib/genreMapping';
 import { eventSlug } from '@/lib/slug';
-import { isNewEvent } from '@/lib/freshness';
+import { isNewEvent, relativeDateLabel } from '@/lib/freshness';
 
 // サーバーコンポーネント専用の軽量カード（ジャンルページ・関連イベント用）
 export function StaticEventCard({ event }: { event: Event }) {
@@ -19,7 +19,7 @@ export function StaticEventCard({ event }: { event: Event }) {
     return (
         <Link
             href={`/events/${eventSlug(event)}`}
-            className="group block bg-white rounded-xl overflow-hidden transition-all duration-500 hover:shadow-xl hover:-translate-y-1 h-full flex flex-col relative border border-gray-100"
+            className="group block bg-white rounded-2xl overflow-hidden shadow-sm transition-all duration-500 hover:shadow-xl hover:-translate-y-1 h-full flex flex-col relative border border-orange-100/60"
         >
             <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
                 {image ? (
@@ -46,8 +46,13 @@ export function StaticEventCard({ event }: { event: Event }) {
                 </div>
             </div>
             <div className="p-5 flex-grow flex flex-col">
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">
+                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1 flex items-center">
                     {dateLabel}
+                    {relativeDateLabel(event.date) && (
+                        <span className="ml-2 bg-orange-100 text-orange-600 text-[10px] font-bold px-1.5 py-0.5 rounded normal-case tracking-normal">
+                            {relativeDateLabel(event.date)}
+                        </span>
+                    )}
                 </p>
                 <h3 className="text-base font-bold text-gray-900 leading-snug group-hover:text-gray-600 transition-colors line-clamp-2">
                     {event.title}

@@ -5,17 +5,28 @@ import { EventCard } from '@/components/EventCard';
 import { PushSubscribe } from '@/components/PushSubscribe';
 import { getGenres, getGenreIcon, type Event } from '@/lib/genreMapping';
 import { eventSlug } from '@/lib/slug';
+import { matchesDateFilter, todayJst, type DateFilter } from '@/lib/freshness';
 import { useBookmarks } from '@/hooks/useBookmarks';
 
 interface ClientPageProps {
     events: Event[];
     intro?: React.ReactNode;
+    showDateFilters?: boolean;
 }
 
-export default function ClientPage({ events, intro }: ClientPageProps) {
+const DATE_FILTERS: { key: DateFilter; label: string }[] = [
+    { key: 'all', label: 'すべて' },
+    { key: 'today', label: '今日' },
+    { key: 'weekend', label: '今週末' },
+    { key: 'month', label: '今月' },
+];
+
+export default function ClientPage({ events, intro, showDateFilters = false }: ClientPageProps) {
     const [selectedGenre, setSelectedGenre] = useState<string>('all');
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [showBookmarkedOnly, setShowBookmarkedOnly] = useState<boolean>(false);
+    const [dateFilter, setDateFilter] = useState<DateFilter>('all');
+    const today = useMemo(() => todayJst(), []);
 
     const { bookmarkedUrls, toggleBookmark, isBookmarked } = useBookmarks();
 
@@ -51,6 +62,9 @@ export default function ClientPage({ events, intro }: ClientPageProps) {
     // Filter events based on selected genre and search query
     const filteredEvents = useMemo(() => {
         return events.filter(event => {
+            // Filter by date (quick filters)
+            if (showDateFilters && !matchesDateFilter(event.date, dateFilter, today)) return false;
+
             // Filter by genre
             if (selectedGenre !== 'all' && event.genre !== selectedGenre) return false;
 
@@ -67,14 +81,15 @@ export default function ClientPage({ events, intro }: ClientPageProps) {
 
             return true;
         });
-    }, [events, selectedGenre, searchQuery, showBookmarkedOnly, bookmarkedUrls]); // Added bookmarkedUrls dependency
+    }, [events, selectedGenre, searchQuery, showBookmarkedOnly, bookmarkedUrls, dateFilter, showDateFilters, today]); // Added bookmarkedUrls dependency
 
     return (
-        <main className="min-h-screen bg-gray-50 text-gray-900 font-sans selection:bg-gray-200">
+        <main className="min-h-screen bg-[#FFFBF4] text-gray-900 font-sans selection:bg-orange-100">
             {/* Header / Hero Section */}
-            <header className="bg-white border-b border-gray-100 sticky top-0 z-10 backdrop-blur-md bg-white/80">
+            <header className="bg-white border-b border-orange-100 sticky top-0 z-10 backdrop-blur-md bg-white/80">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-                    <h1 className="text-2xl font-bold tracking-tight text-gray-900 cursor-pointer" onClick={() => { setSelectedGenre('all'); setShowBookmarkedOnly(false); }}>
+                    <h1 className="text-2xl font-bold tracking-tight text-gray-900 cursor-pointer flex items-center" onClick={() => { setSelectedGenre('all'); setShowBookmarkedOnly(false); setDateFilter('all'); }}>
+                        <span className="mr-2.5 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-orange-500 text-xl shadow-sm shadow-orange-200" aria-hidden="true">☀️</span>
                         和光市のイベント情報
                     </h1>
                     <div className="w-full max-w-md hidden sm:block">
@@ -103,8 +118,10 @@ export default function ClientPage({ events, intro }: ClientPageProps) {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
                 {/* Intro (SEO向けの説明文・トップページのみ) */}
                 {intro && (
-                    <section className="mb-10 max-w-2xl mx-auto text-center">
-                        {intro}
+                    <section className="mb-10 rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 border border-orange-100 px-6 py-8 sm:px-10 shadow-sm">
+                        <div className="max-w-2xl mx-auto text-center">
+                            {intro}
+                        </div>
                     </section>
                 )}
 
@@ -130,6 +147,29 @@ export default function ClientPage({ events, intro }: ClientPageProps) {
                     </div>
                 </div>
 
+                {/* Date Quick Filter (トップページのみ) */}
+                {showDateFilters && !showBookmarkedOnly && (
+                    <div className="flex justify-center mb-6">
+                        <div className="bg-orange-100/60 p-1 rounded-full inline-flex">
+                            {DATE_FILTERS.map(({ key, label }) => {
+                                const count = key === 'all'
+                                    ? events.length
+                                    : events.filter((e) => matchesDateFilter(e.date, key, today)).length;
+                                return (
+                                    <button
+                                        key={key}
+                                        onClick={() => setDateFilter(key)}
+                                        className={`px-4 sm:px-5 py-2 rounded-full text-sm font-medium transition-all ${dateFilter === key ? 'bg-orange-500 text-white shadow-sm shadow-orange-200' : 'text-gray-500 hover:text-gray-900'}`}
+                                    >
+                                        {label}
+                                        <span className={`ml-1.5 text-[10px] ${dateFilter === key ? 'text-orange-100' : 'text-gray-400'}`}>{count}</span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+                )}
+
                 {/* Genre Filter (Only show when not in bookmark mode, or maybe keep it?) */}
                 {!showBookmarkedOnly && (
                     <div className="mb-12 overflow-x-auto pb-4 scrollbar-hide">
@@ -137,8 +177,8 @@ export default function ClientPage({ events, intro }: ClientPageProps) {
                             <button
                                 onClick={() => setSelectedGenre('all')}
                                 className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${selectedGenre === 'all'
-                                    ? 'bg-gray-900 text-white shadow-lg shadow-gray-200'
-                                    : 'bg-white text-gray-500 hover:bg-gray-100 hover:text-gray-900 border border-gray-200'
+                                    ? 'bg-orange-500 text-white shadow-lg shadow-orange-200'
+                                    : 'bg-white text-gray-500 hover:bg-orange-50 hover:text-gray-900 border border-orange-100'
                                     }`}
                             >
                                 All Events
@@ -151,13 +191,13 @@ export default function ClientPage({ events, intro }: ClientPageProps) {
                                         key={genre}
                                         onClick={() => setSelectedGenre(genre)}
                                         className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 ${selectedGenre === genre
-                                            ? 'bg-gray-900 text-white shadow-lg shadow-gray-200'
-                                            : 'bg-white text-gray-500 hover:bg-gray-100 hover:text-gray-900 border border-gray-200'
+                                            ? 'bg-orange-500 text-white shadow-lg shadow-orange-200'
+                                            : 'bg-white text-gray-500 hover:bg-orange-50 hover:text-gray-900 border border-orange-100'
                                             }`}
                                     >
                                         <span>{icon}</span>
                                         <span>{genre}</span>
-                                        <span className={`ml-1 text-xs ${selectedGenre === genre ? 'text-gray-400' : 'text-gray-300'}`}>{count}</span>
+                                        <span className={`ml-1 text-xs ${selectedGenre === genre ? 'text-orange-100' : 'text-gray-300'}`}>{count}</span>
                                     </button>
                                 );
                             })}
@@ -166,7 +206,7 @@ export default function ClientPage({ events, intro }: ClientPageProps) {
                 )}
 
                 {/* 人気のイベント（閲覧数ランキング・デフォルト表示時のみ） */}
-                {!showBookmarkedOnly && selectedGenre === 'all' && !searchQuery && popularEvents.length >= 2 && (
+                {!showBookmarkedOnly && selectedGenre === 'all' && dateFilter === 'all' && !searchQuery && popularEvents.length >= 2 && (
                     <section className="mb-12">
                         <div className="mb-6 flex items-end justify-between border-b border-gray-200 pb-4">
                             <h2 className="text-3xl font-light text-gray-900">人気のイベント</h2>

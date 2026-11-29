@@ -102,6 +102,14 @@ export default async function EventDetailPage({
     const image = validImageUrl(event.imageUrl);
     const jsonLd = buildJsonLd(event, slug);
 
+    // Googleカレンダー追加リンク（終日イベントとして登録）
+    const ymd = event.date.replace(/\//g, '-');
+    const startCompact = ymd.replace(/-/g, '');
+    const nextDate = new Date(`${ymd}T00:00:00Z`);
+    nextDate.setUTCDate(nextDate.getUTCDate() + 1);
+    const endCompact = nextDate.toISOString().slice(0, 10).replace(/-/g, '');
+    const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&dates=${startCompact}/${endCompact}&details=${encodeURIComponent(`イベント詳細: ${SITE_URL}/events/${slug}\n公式サイト: ${event.url}`)}&location=${encodeURIComponent(`和光市（${event.source || '和光市'}）`)}`;
+
     // 関連イベント: 同ジャンル優先 → 開催日が近い順で最大4件（開催前のみ）
     const today = todayJst();
     const baseTime = new Date(event.date.replace(/\//g, '-')).getTime();
@@ -119,15 +127,16 @@ export default async function EventDetailPage({
         .slice(0, 4);
 
     return (
-        <main className="min-h-screen bg-gray-50 text-gray-900 font-sans">
+        <main className="min-h-screen bg-[#FFFBF4] text-gray-900 font-sans">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
             <ViewTracker slug={slug} />
-            <header className="bg-white border-b border-gray-100">
+            <header className="bg-white border-b border-orange-100">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6 h-20 flex items-center">
-                    <Link href="/" className="text-2xl font-bold tracking-tight text-gray-900">
+                    <Link href="/" className="text-2xl font-bold tracking-tight text-gray-900 flex items-center">
+                        <span className="mr-2.5 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-orange-500 text-xl shadow-sm shadow-orange-200" aria-hidden="true">☀️</span>
                         和光市のイベント情報
                     </Link>
                 </div>
@@ -225,8 +234,16 @@ export default async function EventDetailPage({
                 >
                     公式サイトで詳細を見る
                 </a>
+                <a
+                    href={gcalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full text-center bg-orange-500 text-white font-semibold py-4 rounded-full hover:bg-orange-600 transition-colors mt-3"
+                >
+                    📅 カレンダーに追加する
+                </a>
                 <p className="text-xs text-gray-400 text-center mt-3">
-                    申し込み方法・会場・料金などの最新情報は公式サイトでご確認ください。
+                    申し込み方法・会場・料金などの最新情報は公式サイトでご確認ください。カレンダーには終日イベントとして登録されます。
                 </p>
 
                 {related.length > 0 && (

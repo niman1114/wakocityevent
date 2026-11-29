@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { getGenreIcon } from '@/lib/genreMapping';
 import { eventSlug } from '@/lib/slug';
-import { isNewEvent } from '@/lib/freshness';
+import { isNewEvent, relativeDateLabel } from '@/lib/freshness';
 
 interface EventProps {
     event: {
@@ -62,7 +62,7 @@ export const EventCard: React.FC<EventProps> = ({ event, isBookmarked, onToggleB
 
     return (
         <div
-            className="group block bg-white rounded-xl overflow-hidden transition-all duration-500 hover:shadow-xl hover:-translate-y-1 h-full flex flex-col relative"
+            className="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-orange-100/60 transition-all duration-500 hover:shadow-xl hover:-translate-y-1 h-full flex flex-col relative"
         >
             {/* Image Section */}
             <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
@@ -119,8 +119,13 @@ export const EventCard: React.FC<EventProps> = ({ event, isBookmarked, onToggleB
             {/* Content */}
             <div className="p-5 flex-grow flex flex-col">
                 <div className="mb-3">
-                    <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">
+                    <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1 flex items-center">
                         {formatDate(event.date)}
+                        {relativeDateLabel(event.date) && (
+                            <span className="ml-2 bg-orange-100 text-orange-600 text-[10px] font-bold px-1.5 py-0.5 rounded normal-case tracking-normal">
+                                {relativeDateLabel(event.date)}
+                            </span>
+                        )}
                     </p>
                     <h3 className="text-lg font-bold text-gray-900 leading-snug group-hover:text-gray-600 transition-colors line-clamp-2">
                         <Link

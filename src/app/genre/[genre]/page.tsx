@@ -96,14 +96,15 @@ export default async function GenrePage({
     };
 
     return (
-        <main className="min-h-screen bg-gray-50 text-gray-900 font-sans">
+        <main className="min-h-screen bg-[#FFFBF4] text-gray-900 font-sans">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <header className="bg-white border-b border-gray-100">
+            <header className="bg-white border-b border-orange-100">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center">
-                    <Link href="/" className="text-2xl font-bold tracking-tight text-gray-900">
+                    <Link href="/" className="text-2xl font-bold tracking-tight text-gray-900 flex items-center">
+                        <span className="mr-2.5 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-orange-500 text-xl shadow-sm shadow-orange-200" aria-hidden="true">☀️</span>
                         和光市のイベント情報
                     </Link>
                 </div>
@@ -155,7 +156,7 @@ export default async function GenrePage({
                         ))}
                         <Link
                             href="/"
-                            className="px-5 py-2.5 rounded-full text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 transition-all"
+                            className="px-5 py-2.5 rounded-full text-sm font-medium bg-orange-500 text-white hover:bg-orange-600 transition-all"
                         >
                             すべてのイベント
                         </Link>

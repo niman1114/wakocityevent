@@ -85,6 +85,7 @@ export default async function Home() {
       />
       <ClientPage
         events={events}
+        showDateFilters
         intro={
           <div className="leading-relaxed">
             <p className="text-base sm:text-lg text-gray-800">

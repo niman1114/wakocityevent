@@ -13,7 +13,7 @@ export function todayJst(): string {
     }).format(new Date());
 }
 
-function daysBetween(fromYmd: string, toYmd: string): number {
+export function daysBetween(fromYmd: string, toYmd: string): number {
     const from = new Date(`${fromYmd}T00:00:00Z`).getTime();
     const to = new Date(`${toYmd}T00:00:00Z`).getTime();
     return Math.round((to - from) / (24 * 3600 * 1000));
@@ -26,4 +26,43 @@ export function isNewEvent(
     if (!event.firstSeenAt) return false;
     const diff = daysBetween(event.firstSeenAt, today);
     return diff >= 0 && diff < NEW_WINDOW_DAYS;
+}
+
+// カード用の相対日付ラベル（今日 / 明日 / あとN日）。対象外は null
+export function relativeDateLabel(
+    dateStr: string,
+    today: string = todayJst()
+): string | null {
+    const diff = daysBetween(today, dateStr.replace(/\//g, '-'));
+    if (diff === 0) return '今日';
+    if (diff === 1) return '明日';
+    if (diff >= 2 && diff <= 6) return `あと${diff}日`;
+    return null;
+}
+
+export type DateFilter = 'all' | 'today' | 'weekend' | 'month';
+
+function addDays(ymd: string, n: number): string {
+    const d = new Date(`${ymd}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+}
+
+// 日付クイックフィルター（今日 / 今週末 / 今月）のマッチ判定
+// 今週末 = 今日から来る日曜までのうち土日のみ（今日が週末ならその週末）
+export function matchesDateFilter(
+    dateStr: string,
+    filter: DateFilter,
+    today: string = todayJst()
+): boolean {
+    const d = dateStr.replace(/\//g, '-');
+    if (filter === 'all') return true;
+    if (filter === 'today') return d === today;
+    if (filter === 'month') return d.slice(0, 7) === today.slice(0, 7);
+    // weekend
+    const dow = new Date(`${today}T00:00:00Z`).getUTCDay(); // 0=日 .. 6=土
+    const untilSunday = addDays(today, (7 - dow) % 7);
+    if (d < today || d > untilSunday) return false;
+    const wd = new Date(`${d}T00:00:00Z`).getUTCDay();
+    return wd === 0 || wd === 6;
 }
