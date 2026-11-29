@@ -49,7 +49,8 @@ function addDays(ymd: string, n: number): string {
 }
 
 // 日付クイックフィルター（今日 / 今週末 / 今月）のマッチ判定
-// 今週末 = 今日から来る日曜までのうち土日のみ（今日が週末ならその週末）
+// 今週末 = 今日から次の日曜までのうち土日のみ。
+// 今日が日曜の場合は「今週末」を翌週末と捉えて翌日曜まで広げる（今日だけだと0件になりがち）。
 export function matchesDateFilter(
     dateStr: string,
     filter: DateFilter,
@@ -61,7 +62,8 @@ export function matchesDateFilter(
     if (filter === 'month') return d.slice(0, 7) === today.slice(0, 7);
     // weekend
     const dow = new Date(`${today}T00:00:00Z`).getUTCDay(); // 0=日 .. 6=土
-    const untilSunday = addDays(today, (7 - dow) % 7);
+    const daysToSunday = (7 - dow) % 7 || 7; // 日曜は0→7（翌日曜まで）
+    const untilSunday = addDays(today, daysToSunday);
     if (d < today || d > untilSunday) return false;
     const wd = new Date(`${d}T00:00:00Z`).getUTCDay();
     return wd === 0 || wd === 6;

@@ -43,6 +43,7 @@ export const PushSubscribe: React.FC = () => {
     const [status, setStatus] = useState<Status>('loading');
     const [busy, setBusy] = useState(false);
     const [showHelp, setShowHelp] = useState(false);
+    const [showInstall, setShowInstall] = useState(false);
 
     useEffect(() => {
         const initial = detectStatus();
@@ -116,7 +117,7 @@ export const PushSubscribe: React.FC = () => {
                     <button
                         onClick={unsubscribe}
                         disabled={busy}
-                        className="text-sm text-gray-500 hover:text-gray-900 border border-gray-200 bg-white px-5 py-2.5 rounded-full transition-all"
+                        className="text-sm text-gray-500 hover:text-gray-900 border border-orange-100 bg-white px-5 py-2.5 rounded-full transition-all"
                     >
                         🔔 新着イベントの通知を受け取り中（タップで解除）
                     </button>
@@ -124,22 +125,30 @@ export const PushSubscribe: React.FC = () => {
                     <button
                         onClick={subscribe}
                         disabled={busy}
-                        className="text-sm font-medium text-white bg-gray-900 hover:bg-gray-700 px-5 py-2.5 rounded-full shadow-sm transition-all"
+                        className="text-sm font-medium text-white bg-orange-500 hover:bg-orange-600 px-5 py-2.5 rounded-full shadow-sm shadow-orange-200 transition-all"
                     >
                         🔔 新着イベントを通知で受け取る
                     </button>
                 ) : status === 'ios-needs-install' ? (
-                    <div className="text-center bg-white border border-gray-200 rounded-2xl px-6 py-5 max-w-md">
-                        <p className="text-sm font-semibold text-gray-900 mb-2">
-                            🔔 新着イベントの通知を受け取るには
-                        </p>
-                        <ol className="text-sm text-gray-600 text-left space-y-1.5 list-decimal list-inside">
-                            <li>このページを Safari で開く</li>
-                            <li>共有ボタン（□に↑）をタップ</li>
-                            <li>「ホーム画面に追加」を選ぶ</li>
-                            <li>ホーム画面のアイコンから開くと、ここに通知ボタンが出ます</li>
-                        </ol>
-                        <p className="text-xs text-gray-400 mt-3">iPhone / iPad（iOS 16.4以降）ではこの手順が必要です</p>
+                    <div className="text-center bg-white border border-orange-100 rounded-2xl px-6 py-4 max-w-md shadow-sm">
+                        <button
+                            onClick={() => setShowInstall((v) => !v)}
+                            className="text-sm font-semibold text-gray-900 w-full"
+                            aria-expanded={showInstall}
+                        >
+                            🔔 通知を受け取るには？ <span className="text-gray-400 text-xs">{showInstall ? '▲ 閉じる' : '▼ 手順を見る'}</span>
+                        </button>
+                        {showInstall && (
+                            <>
+                                <ol className="text-sm text-gray-600 text-left space-y-1.5 list-decimal list-inside mt-3">
+                                    <li>このページを Safari で開く</li>
+                                    <li>共有ボタン（□に↑）をタップ</li>
+                                    <li>「ホーム画面に追加」を選ぶ</li>
+                                    <li>ホーム画面のアイコンから開くと、ここに通知ボタンが出ます</li>
+                                </ol>
+                                <p className="text-xs text-gray-400 mt-3">iPhone / iPad（iOS 16.4以降）ではこの手順が必要です</p>
+                            </>
+                        )}
                     </div>
                 ) : status === 'denied' ? (
                     <p className="text-xs text-gray-400 text-center max-w-md">
