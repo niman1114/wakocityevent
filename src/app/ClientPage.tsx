@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { EventCard } from '@/components/EventCard';
 import { PushSubscribe } from '@/components/PushSubscribe';
 import { getGenres, getGenreIcon, type Event } from '@/lib/genreMapping';
@@ -31,12 +31,36 @@ export default function ClientPage({ events, intro, showDateFilters = false }: C
 
     const { bookmarkedUrls, toggleBookmark, isBookmarked } = useBookmarks();
 
-    // プッシュ通知などから /?filter=new で来たら「新着」フィルターを初期選択する
+    // フィルターの復元：プッシュ通知の /?filter=new を最優先し、なければ前回の選択（同一セッション内）に戻す
+    // 詳細ページから戻ったときにフィルターが初期化されてしまうのを防ぐ
+    const filterReady = useRef(false);
     useEffect(() => {
         if (!showDateFilters) return;
+        const valid: DateFilter[] = ['new', 'today', 'weekend', 'month'];
         const param = new URLSearchParams(window.location.search).get('filter');
-        if (param === 'new') setDateFilter('new');
+        if (param && (valid as string[]).includes(param)) {
+            setDateFilter(param as DateFilter);
+        } else {
+            const saved = sessionStorage.getItem('wako:dateFilter');
+            if (saved && (valid as string[]).includes(saved)) {
+                setDateFilter(saved as DateFilter);
+            }
+        }
+        filterReady.current = true;
     }, [showDateFilters]);
+
+    // フィルターの保持：選択をURLとセッションに書き戻す
+    useEffect(() => {
+        if (!showDateFilters || !filterReady.current) return;
+        sessionStorage.setItem('wako:dateFilter', dateFilter);
+        const url = new URL(window.location.href);
+        if (dateFilter === 'all') {
+            url.searchParams.delete('filter');
+        } else {
+            url.searchParams.set('filter', dateFilter);
+        }
+        window.history.replaceState(null, '', url);
+    }, [dateFilter, showDateFilters]);
 
     // 人気イベント（詳細ページの閲覧数ランキング）
     const [popularSlugs, setPopularSlugs] = useState<{ slug: string; views: number }[]>([]);
