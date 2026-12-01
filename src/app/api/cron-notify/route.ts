@@ -69,7 +69,7 @@ export async function GET(req: NextRequest) {
     const result = await sendToAll(redis, {
         title: `新着イベントが${newEvents.length}件あります`,
         body,
-        url: newEvents.length === 1 ? `/events/${eventSlug(first)}` : '/',
+        url: newEvents.length === 1 ? `/events/${eventSlug(first)}` : '/?filter=new',
     });
 
     return NextResponse.json({ ok: true, newEvents: newEvents.length, ...result });

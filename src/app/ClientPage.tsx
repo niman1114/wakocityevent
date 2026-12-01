@@ -5,7 +5,7 @@ import { EventCard } from '@/components/EventCard';
 import { PushSubscribe } from '@/components/PushSubscribe';
 import { getGenres, getGenreIcon, type Event } from '@/lib/genreMapping';
 import { eventSlug } from '@/lib/slug';
-import { matchesDateFilter, todayJst, type DateFilter } from '@/lib/freshness';
+import { isNewEvent, matchesDateFilter, todayJst, type DateFilter } from '@/lib/freshness';
 import { useBookmarks } from '@/hooks/useBookmarks';
 
 interface ClientPageProps {
@@ -16,6 +16,7 @@ interface ClientPageProps {
 
 const DATE_FILTERS: { key: DateFilter; label: string }[] = [
     { key: 'all', label: 'すべて' },
+    { key: 'new', label: '新着' },
     { key: 'today', label: '今日' },
     { key: 'weekend', label: '今週末' },
     { key: 'month', label: '今月' },
@@ -29,6 +30,13 @@ export default function ClientPage({ events, intro, showDateFilters = false }: C
     const today = useMemo(() => todayJst(), []);
 
     const { bookmarkedUrls, toggleBookmark, isBookmarked } = useBookmarks();
+
+    // プッシュ通知などから /?filter=new で来たら「新着」フィルターを初期選択する
+    useEffect(() => {
+        if (!showDateFilters) return;
+        const param = new URLSearchParams(window.location.search).get('filter');
+        if (param === 'new') setDateFilter('new');
+    }, [showDateFilters]);
 
     // 人気イベント（詳細ページの閲覧数ランキング）
     const [popularSlugs, setPopularSlugs] = useState<{ slug: string; views: number }[]>([]);
@@ -63,7 +71,13 @@ export default function ClientPage({ events, intro, showDateFilters = false }: C
     const filteredEvents = useMemo(() => {
         return events.filter(event => {
             // Filter by date (quick filters)
-            if (showDateFilters && !matchesDateFilter(event.date, dateFilter, today)) return false;
+            if (showDateFilters) {
+                if (dateFilter === 'new') {
+                    if (!isNewEvent(event, today)) return false;
+                } else if (!matchesDateFilter(event.date, dateFilter, today)) {
+                    return false;
+                }
+            }
 
             // Filter by genre
             if (selectedGenre !== 'all' && event.genre !== selectedGenre) return false;
@@ -154,7 +168,9 @@ export default function ClientPage({ events, intro, showDateFilters = false }: C
                             {DATE_FILTERS.map(({ key, label }) => {
                                 const count = key === 'all'
                                     ? events.length
-                                    : events.filter((e) => matchesDateFilter(e.date, key, today)).length;
+                                    : key === 'new'
+                                        ? events.filter((e) => isNewEvent(e, today)).length
+                                        : events.filter((e) => matchesDateFilter(e.date, key, today)).length;
                                 return (
                                     <button
                                         key={key}

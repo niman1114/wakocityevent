@@ -40,7 +40,7 @@ export function relativeDateLabel(
     return null;
 }
 
-export type DateFilter = 'all' | 'today' | 'weekend' | 'month';
+export type DateFilter = 'all' | 'new' | 'today' | 'weekend' | 'month';
 
 function addDays(ymd: string, n: number): string {
     const d = new Date(`${ymd}T00:00:00Z`);
