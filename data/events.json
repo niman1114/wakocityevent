@@ -225,33 +225,6 @@
   {
     "title": "ケーキ作り教室",
     "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004891/1009724/1009726.html",
-    "date": "2026-12-01",
-    "categories": [
-      "講座・教室（学ぶ・聞く）",
-      "体験（つくる・参加する）",
-      "募集終了"
-    ],
-    "source": "和光市公式",
-    "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 体験（つくる・参加する） 11月2日（月曜日）9時00分から9日（月曜日）17時00分まで 坂下公民館窓口または電話、電子申請で受付 注：申込者多数の場合は締切後、抽選のうえ、順次結果通知を郵送します。",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/009/726/cake.jpg"
-  },
-  {
-    "title": "ヘルシーライフスタイル教室（健康教室）",
-    "url": "https://www.city.wako.lg.jp/kenko/1004192/1010167/1012180.html",
-    "date": "2026-12-01",
-    "categories": [
-      "講座・教室（学ぶ・聞く）",
-      "体験（つくる・参加する）",
-      "健康・福祉・スポーツ",
-      "募集終了"
-    ],
-    "source": "和光市公式",
-    "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 体験（つくる・参加する） 健康・福祉・スポーツ 将来の生活習慣病発症や重症化の予防につなげるため、健康運動指導士や管理栄養士などの専門家が食事と運動の健康をサポートする健康教室を開催いたします。",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/012/180/hp.gazou.png"
-  },
-  {
-    "title": "ケーキ作り教室",
-    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004891/1009724/1009726.html",
     "date": "2026-12-02",
     "categories": [
       "講座・教室（学ぶ・聞く）",
@@ -506,6 +479,19 @@
     "description": "土や葉っぱにさわってみたり、草の上でゴロゴロしたり・・・自然の中の体験をお子さんと一緒に楽しみませんか？たき火コーナーも！"
   },
   {
+    "title": "和光市民大学2026",
+    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1009680/1004930/1009683/1014047.html",
+    "date": "2026-12-11",
+    "categories": [
+      "講座・教室（学ぶ・聞く）",
+      "募集終了"
+    ],
+    "source": "和光市公式",
+    "description": "2026年11月10日（火曜日） 、11月12日（木曜日） 、11月16日（月曜日） 、11月19日（木曜日） 、11月27日（金曜日） 、11月30日（月曜日） 、12月3日（木曜日） 、12月7日（月曜日） 、12月11日（金曜日） 、12月14日（月曜日）",
+    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/014/047/914.jpg",
+    "firstSeenAt": "2026-12-03"
+  },
+  {
     "title": "レトロ発見！16mmフィルムの世界  サンアゼリアこども映画観賞会",
     "url": "https://www.sunazalea.or.jp/event/20261212-%e3%83%ac%e3%83%88%e3%83%ad%e7%99%ba%e8%a6%8b%ef%bc%8116mm%e3%83%95%e3%82%a3%e3%83%ab%e3%83%a0%e3%81%ae%e4%b8%96%e7%95%8c-%e3%82%b5%e3%83%b3%e3%82%a2%e3%82%bc%e3%83%aa%e3%82%a2%e3%81%93%e3%81%a9/",
     "date": "2026-12-12",
@@ -611,18 +597,6 @@
     "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
   },
   {
-    "title": "わこう歌声ランド",
-    "url": "https://www.sunazalea.or.jp/event/20270105-%e3%82%8f%e3%81%93%e3%81%86%e6%ad%8c%e5%a3%b0%e3%83%a9%e3%83%b3%e3%83%89/",
-    "date": "2027-01-05",
-    "categories": [
-      "小ホール"
-    ],
-    "source": "サンアゼリア",
-    "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2026/12/A4たて_表面_20261024_pages-to-jpg-0001-214x300.jpg",
-    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
-    "firstSeenAt": "2026-12-01"
-  },
-  {
     "title": "【児童センター】 1月5日（火）GAME大会INシアターアリーナ",
     "url": "https://wapia.jp/gametaikai/",
     "date": "2027-01-05",
@@ -718,6 +692,19 @@
     "source": "和光市公式",
     "description": "図書館下新倉分館で毎月第2土曜日11時から開催している「絵本とおはなしの会」の令和8年度のスケジュールを公開いたしました。ぜひお気軽に遊びにいらしてください。",
     "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/013/258/r8ehon.jpg"
+  },
+  {
+    "title": "森のたき火カフェ",
+    "url": "https://www.seibu-green.co.jp/wako-jurin/event/2026120216260213262.html",
+    "date": "2027-01-09",
+    "categories": [
+      "公園",
+      "屋外"
+    ],
+    "source": "和光樹林公園",
+    "imageUrl": "https://www.seibu-green.co.jp/wako-jurin/files/29d3bc99193cb0b837fb8cc53f050ae5-189-330x259.jpg",
+    "description": "たき火の暖かさやパチパチという音、煙の香りを味わえます。あぶって楽しめるフランクフルト・マシュマロなどの販売やお食事系・おやつ系のキッチンカーや、ワークショップの出店もあります。",
+    "firstSeenAt": "2026-12-03"
   },
   {
     "title": "和光市成人式～二十歳を祝う会～",
