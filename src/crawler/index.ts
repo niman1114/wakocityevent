@@ -599,6 +599,52 @@ async function crawl() {
             console.error('Error crawling Wapia:', e);
         }
 
+        // --- 大きな蚤の市 (Wormhole Furniture主催 / 和光樹林公園・年数回開催) ---
+        try {
+            console.log('Crawling Okina Nominoichi...');
+            await page.goto('https://okina-nominoichi.com/', { waitUntil: 'domcontentloaded' });
+            await page.waitForTimeout(3000); // SPA の描画待ち
+
+            const nomiEvents = await page.evaluate(() => {
+                const events: any[] = [];
+                const text = document.body ? (document.body.textContent || '') : '';
+                const titleMatch = text.match(/第\d+回\s*大きな蚤の市/);
+                const title = titleMatch ? titleMatch[0].replace(/\s+/g, ' ') : '大きな蚤の市';
+
+                // 「開催日時」の周辺だけを対象に日付を拾う（過去回の記述などを拾わないため）
+                const idx = text.indexOf('開催日時');
+                const scope = idx >= 0 ? text.slice(idx, idx + 300) : text;
+
+                const now = new Date();
+                const minTime = now.getTime() - 7 * 24 * 3600 * 1000;
+                const maxTime = now.getTime() + 400 * 24 * 3600 * 1000;
+                const seen = new Set<string>();
+                const dateRe = /(\d{4})年(\d{1,2})月(\d{1,2})日/g;
+                let m: RegExpExecArray | null;
+                while ((m = dateRe.exec(scope)) !== null) {
+                    const dateStr = `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+                    const t = new Date(`${dateStr}T00:00:00`).getTime();
+                    if (Number.isNaN(t) || t < minTime || t > maxTime) continue;
+                    if (seen.has(dateStr)) continue;
+                    seen.add(dateStr);
+                    events.push({
+                        title,
+                        url: 'https://okina-nominoichi.com/',
+                        date: dateStr,
+                        categories: ['催し', 'フリーマーケット', '屋外'],
+                        source: '大きな蚤の市',
+                        imageUrl: null
+                    });
+                }
+                return events;
+            });
+
+            console.log(`Found ${nomiEvents.length} events from Okina Nominoichi.`);
+            allEvents.push(...nomiEvents);
+        } catch (e) {
+            console.error('Error crawling Okina Nominoichi:', e);
+        }
+
         // 重複イベントの名寄せ（同一日付＋正規化タイトル。複数ソースに跨る重複を除去）
         const normalizeTitle = (t: string) => t
             .replace(/[\s　]/g, '')                 // 空白除去
