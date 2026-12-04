@@ -223,53 +223,6 @@
     "description": "和光市役所周辺および和光市立第二中学校などを会場として、2026年11月8日に「2026和光市民まつり」が開催されます。今年の市民まつりでは数十年ぶりとなる熱気球の掲揚が実施されるほか、例年5月に開催されていた「わこらぼまつり」も同日開催され、一日..."
   },
   {
-    "title": "和光市民大学2026",
-    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1009680/1004930/1009683/1014047.html",
-    "date": "2026-12-03",
-    "categories": [
-      "講座・教室（学ぶ・聞く）",
-      "募集終了"
-    ],
-    "source": "和光市公式",
-    "description": "2026年11月10日（火曜日） 、11月12日（木曜日） 、11月16日（月曜日） 、11月19日（木曜日） 、11月27日（金曜日） 、11月30日（月曜日） 、12月3日（木曜日） 、12月7日（月曜日） 、12月11日（金曜日） 、12月14日（月曜日）",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/014/047/914.jpg"
-  },
-  {
-    "title": "ものづくり教室「羊の干支飾りづくり」",
-    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004891/1009724/1014155.html",
-    "date": "2026-12-03",
-    "categories": [
-      "講座・教室（学ぶ・聞く）",
-      "体験（つくる・参加する）",
-      "募集終了"
-    ],
-    "source": "和光市公式",
-    "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 体験（つくる・参加する） 羊毛フェルトを使用して、令和9年の干支「羊」の干支飾りを作ります。 羊は群れをなして穏やかに生活することから、未年は「家族安泰」や「平和」「人脈の広がり」を象徴する縁起の良い年とされています。",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/014/155/202612033.png"
-  },
-  {
-    "title": "健康マージャン講座（全12回）",
-    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004891/1009724/1013703.html",
-    "date": "2026-12-03",
-    "categories": [
-      "講座・教室（学ぶ・聞く）"
-    ],
-    "source": "和光市公式",
-    "description": "当落結果は8月21日（金曜）以降、申込された全ての方に郵送でお知らせします。 当選された方は9月3日（木曜）の第一回講座にご参加ください。 落選となった方はキャンセル待ち名簿に登録され、空きが出次第、個別にご案内いたします。 2026年9月3日（木曜日） 、9月17日（木曜日） 、10月1日（木曜日） 、10月8日（木曜日） 、10月15日（木曜日） 、10月22日（木曜日） 、10月29日（木曜日） 、11月5日（木曜日） 、11月12日（木曜日） 、11月19日（木曜日） 、11月26日（木曜日） 、12月3日（木曜日）",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/013/703/majyan.jpg"
-  },
-  {
-    "title": "【本館】あかちゃんタイム",
-    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010864/1011080.html",
-    "date": "2026-12-03",
-    "categories": [
-      "子ども・子育て"
-    ],
-    "source": "和光市公式",
-    "description": "あかちゃんタイムとは、小さいお子さん連れのご家族がゆっくりとリラックスした気持ちで利用ができる時間です。 ※天候等により中止になる場合があります。その場合は図書館ホームページ等にてお知らせいたします。 2026年4月2日（木曜日） 、5月7日（木曜日） 、6月4日（木曜日） 、7月2日（木曜日） 、9月3日（木曜日） 、10月1日（木曜日） 、11月5日（木曜日） 、12月3日（木曜日） 2027年1月7日（木曜日） 、2月11日（木曜日） 、3月18日（木曜日）",
-    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png"
-  },
-  {
     "title": "サンアゼリアミニアートギャラリー 鈴木 美恵子 作品展",
     "url": "https://www.sunazalea.or.jp/event/20261203-%e3%82%b5%e3%83%b3%e3%82%a2%e3%82%bc%e3%83%aa%e3%82%a2%e3%83%9f%e3%83%8b%e3%82%a2%e3%83%bc%e3%83%88%e3%82%ae%e3%83%a3%e3%83%a9%e3%83%aa%e3%83%bc-%e9%88%b4%e6%9c%a8-%e7%be%8e%e6%81%b5%e5%ad%90/",
     "date": "2026-12-03",
@@ -494,6 +447,19 @@
     "firstSeenAt": "2026-12-04"
   },
   {
+    "title": "【分館】R8あかちゃんタイム",
+    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010881/1014175.html",
+    "date": "2026-12-11",
+    "categories": [
+      "講座・教室（学ぶ・聞く）",
+      "子ども・子育て"
+    ],
+    "source": "和光市公式",
+    "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 子ども・子育て 寒くなる季節に、明るくあたたかい図書館に来てあかちゃんと一緒にゆっくりとした時間を過ごしませんか。 下新倉分館では、毎月第2金曜日に「あかちゃんタイム」を実施しています。 職員による絵本の読み聞かせ、わらべうたを行っています。申込不要です。ぜひご参加ください。",
+    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/014/175/1.jpg",
+    "firstSeenAt": "2026-12-04"
+  },
+  {
     "title": "将棋のつどい",
     "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004891/1009724/1009731.html",
     "date": "2026-12-12",
@@ -581,6 +547,47 @@
     "source": "和光樹林公園",
     "imageUrl": "https://www.seibu-green.co.jp/wako-jurin/files/29d3bc99193cb0b837fb8cc53f050ae5-185-330x249.jpg",
     "description": "12/1時点で満員になりました。3公園・2緑道をめぐる、ノルディックウォーキング！大泉さくら運動公園（練馬区）大泉中央公園・長久保緑道（東京都）和光樹林公園・新座緑道（埼玉県）最初にスティックを使った歩き方レッスンもあり、初心者の方もお気軽にご参加いただけます。季節を感じながら、心も体もリフレッシュしまし…"
+  },
+  {
+    "title": "外国文化講座「楽しいリズム英語体験」",
+    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004891/1009724/1009732.html",
+    "date": "2026-12-13",
+    "categories": [
+      "講座・教室（学ぶ・聞く）"
+    ],
+    "source": "和光市公式",
+    "description": "「英語を話してみたいけれど自信がない・・・」「何から始めればいいのかわからない・・・」 そんな方にぴったり！日本人が英語を話せるようになるコツを伝授します。 11月2日（火曜日）9時00分から坂下公民館窓口又は電話で。 教育委員会 生涯学習課 坂下公民館 〒351-0115 和光市新倉3-4-18 電話番号：048-464-5230 ファクス番号：048-461-3429 お問い合わせは専用フォームをご利用ください。",
+    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/009/732/rhythm.jpg",
+    "firstSeenAt": "2026-12-04"
+  },
+  {
+    "title": "【分館】12/13（日曜日）英語おはなし会 Peek'n See!「Journey to Hanukkah　ひかりのおまつり、ハヌカ！」",
+    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010881/1014163.html",
+    "date": "2026-12-13",
+    "categories": [
+      "講座・教室（学ぶ・聞く）",
+      "子ども・子育て",
+      "事前申込必要"
+    ],
+    "source": "和光市公式",
+    "description": "和光市図書館下新倉分館にて「英語おはなし会Peek",
+    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/014/163/poster_1213hanukkah.jpg",
+    "firstSeenAt": "2026-12-04"
+  },
+  {
+    "title": "【分館】令和8年度英語おはなし会 Peek'n See!",
+    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010881/1013335.html",
+    "date": "2026-12-13",
+    "categories": [
+      "講座・教室（学ぶ・聞く）",
+      "体験（つくる・参加する）",
+      "子ども・子育て",
+      "事前申込必要"
+    ],
+    "source": "和光市公式",
+    "description": "図書館下新倉分館では、大好評の「英語おはなし会Peek",
+    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/013/335/r8_peeknsee_posterrev.jpg",
+    "firstSeenAt": "2026-12-04"
   },
   {
     "title": "12月13日（日）第1回わっ！こうじえん・マルシェ開催",
@@ -753,6 +760,19 @@
     "source": "和光市公式",
     "description": "健診を受けた後、健診結果を確認し、必要に応じて生活習慣の見直しを行うことで、健康の保持・増進につながります。 健康相談・栄養相談を保健師や管理栄養士が個別に相談をお受けします。 2026年8月22日（土曜日） 、8月25日（火曜日） 、10月1日（木曜日） 、11月15日（日曜日） 、11月17日（火曜日） 、12月12日（土曜日） 2027年1月8日（金曜日） 、1月12日（火曜日）",
     "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png"
+  },
+  {
+    "title": "【分館】R8あかちゃんタイム",
+    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010881/1014175.html",
+    "date": "2027-01-08",
+    "categories": [
+      "講座・教室（学ぶ・聞く）",
+      "子ども・子育て"
+    ],
+    "source": "和光市公式",
+    "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 子ども・子育て 寒くなる季節に、明るくあたたかい図書館に来てあかちゃんと一緒にゆっくりとした時間を過ごしませんか。 下新倉分館では、毎月第2金曜日に「あかちゃんタイム」を実施しています。 職員による絵本の読み聞かせ、わらべうたを行っています。申込不要です。ぜひご参加ください。",
+    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/014/175/1.jpg",
+    "firstSeenAt": "2026-12-04"
   },
   {
     "title": "ウィッグユキ展示会",
