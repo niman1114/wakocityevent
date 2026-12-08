@@ -68,17 +68,6 @@
     "description": "【国税庁】飲食料品の消費税引下げに係る周知・広報について - Wako Society of Commerce and Industry"
   },
   {
-    "title": "【中小企業庁】「事業承継・M&A補助金」公募説明会のご案内",
-    "url": "https://wako-sci.or.jp/archives/268844",
-    "date": "2026/10/02",
-    "categories": [
-      "商工会"
-    ],
-    "source": "和光市商工会",
-    "imageUrl": "https://wako-sci.or.jp/wp-content/themes/theme115/images/topnav_01.png",
-    "description": "【中小企業庁】「事業承継・M&A補助金」公募説明会のご案内 - Wako Society of Commerce and Industry"
-  },
-  {
     "title": "10/18「わこう つながる駅前マルシェ」開催！",
     "url": "https://wako-sci.or.jp/archives/268852",
     "date": "2026/10/09",
@@ -247,41 +236,6 @@
     "description": "昨年も多くの方にご来場いただいた、和光市商工会青年部主催のクリスマスフェスティバルが今年も開催されます！ 屋台・キッチンカーの出店はもちろん、毎年大好評のWAKOサンタのお菓子配りやミッション型スタンプラリーも行います！ 中止する場合は、和光市商工会青年部のHPとインスタグラムでお知らせいたします。"
   },
   {
-    "title": "和光市民大学2026",
-    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1009680/1004930/1009683/1014047.html",
-    "date": "2026-12-07",
-    "categories": [
-      "講座・教室（学ぶ・聞く）",
-      "募集終了"
-    ],
-    "source": "和光市公式",
-    "description": "2026年11月10日（火曜日） 、11月12日（木曜日） 、11月16日（月曜日） 、11月19日（木曜日） 、11月27日（金曜日） 、11月30日（月曜日） 、12月3日（木曜日） 、12月7日（月曜日） 、12月11日（金曜日） 、12月14日（月曜日）",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/014/047/914.jpg"
-  },
-  {
-    "title": "【本館】12月のブックスタート",
-    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010864/1014184.html",
-    "date": "2026-12-07",
-    "categories": [
-      "子ども・子育て",
-      "募集終了"
-    ],
-    "source": "和光市公式",
-    "description": "絵本はあかちゃんと楽しい時間を作ります。 ブックスタートでは、絵本の読み聞かせとわらべうたの紹介をし、絵本を1冊プレゼントします。 和光市在住で、ブックスタートに参加したことのない2023年4月以降に生まれたあかちゃんと保護者が対象です。 事前にお申込みの上、親子でご参加ください。",
-    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png"
-  },
-  {
-    "title": "細川たかし・長山洋子 ～ふたりのビッグショー～",
-    "url": "https://www.sunazalea.or.jp/event/20261207-%e7%b4%b0%e5%b7%9d%e3%81%9f%e3%81%8b%e3%81%97%e3%83%bb%e9%95%b7%e5%b1%b1%e6%b4%8b%e5%ad%90-%ef%bd%9e%e3%81%b5%e3%81%9f%e3%82%8a%e3%81%ae%e3%83%93%e3%83%83%e3%82%b0%e3%82%b7%e3%83%a7%e3%83%bc%ef%bd%9e/",
-    "date": "2026-12-07",
-    "categories": [
-      "大ホール"
-    ],
-    "source": "サンアゼリア",
-    "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2026/12/チラシ横1000-夢グループ-212x300.jpg",
-    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
-  },
-  {
     "title": "若返り学級",
     "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004891/1009724/1009730.html",
     "date": "2026-12-08",
@@ -306,6 +260,18 @@
     "source": "和光市公式",
     "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 体験（つくる・参加する） 健康・福祉・スポーツ 将来の生活習慣病発症や重症化の予防につなげるため、健康運動指導士や管理栄養士などの専門家が食事と運動の健康をサポートする健康教室を開催いたします。",
     "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/012/180/hp.gazou.png"
+  },
+  {
+    "title": "【中小機構】サイバーセキュリティ特別相談窓口の設置について",
+    "url": "https://wako-sci.or.jp/archives/268918",
+    "date": "2026/12/08",
+    "categories": [
+      "商工会"
+    ],
+    "source": "和光市商工会",
+    "imageUrl": "https://wako-sci.or.jp/wp-content/themes/theme115/images/topnav_01.png",
+    "description": "【中小機構】サイバーセキュリティ特別相談窓口の設置について - Wako Society of Commerce and Industry",
+    "firstSeenAt": "2026-12-08"
   },
   {
     "title": "はじめてのAI活用セミナー",
@@ -501,19 +467,6 @@
     "firstSeenAt": "2026-12-04"
   },
   {
-    "title": "12月13日（日）ご縁のひろば",
-    "url": "https://wapia.jp/12%e6%9c%8813%e6%97%a5%ef%bc%88%e6%97%a5%ef%bc%89%e3%81%94%e7%b8%81%e3%81%ae%e3%81%b2%e3%82%8d%e3%81%b0/",
-    "date": "2026-12-13",
-    "categories": [
-      "わぴあ",
-      "屋内"
-    ],
-    "source": "わぴあ",
-    "imageUrl": "https://wapia.jp/wp-content/uploads/2026/11/%E3%80%90%E5%86%8D%E4%BF%AE%E6%AD%A3%E3%80%91%E3%81%94%E7%B8%81%E3%81%AE%E3%81%B2%E3%82%8D%E3%81%B012%E6%9C%88_page-0001-scaled-320x227.jpg",
-    "description": "癒しの体験やワークショップを楽しめる『ご縁のひろば』を開催します。",
-    "firstSeenAt": "2026-12-04"
-  },
-  {
     "title": "和光市民大学2026",
     "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1009680/1004930/1009683/1014047.html",
     "date": "2026-12-14",
@@ -575,6 +528,31 @@
     "description": "和光市図書館下新倉分館では、8月を除く原則毎週第3水曜日に、ひまわり俱楽部による小学生向けの「ひまわりおはなし会」を行っています。申し込みは不要です。ぜひ放課後に遊びにきてください。",
     "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/013/317/r8himawari_poster.jpg",
     "firstSeenAt": "2026-12-07"
+  },
+  {
+    "title": "【本館】令和8年度　図書館の本をスマホでらくらく予約Day",
+    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010864/1013705.html",
+    "date": "2026-12-17",
+    "categories": [
+      "講座・教室（学ぶ・聞く）"
+    ],
+    "source": "和光市公式",
+    "description": "スマートフォンを使って図書館の本を予約する方法や、図書館ホームページの利用方法、その他インターネットを使った図書館サービスについて、図書館司書が1対1で丁寧にご説明します。 2026年4月16日（木曜日） 、5月21日（木曜日） 、6月18日（木曜日） 、7月16日（木曜日） 、9月17日（木曜日） 、10月15日（木曜日） 、11月19日（木曜日） 、12月17日（木曜日） 2027年1月21日（木曜日） 、2月18日（木曜日） 、3月18日（木曜日）",
+    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png",
+    "firstSeenAt": "2026-12-08"
+  },
+  {
+    "title": "【分館】令和8年度ブックスタート",
+    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010881/1013547.html",
+    "date": "2026-12-17",
+    "categories": [
+      "子ども・子育て",
+      "事前申込必要"
+    ],
+    "source": "和光市公式",
+    "description": "【分館】令和8年度ブックスタートを開催します",
+    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png",
+    "firstSeenAt": "2026-12-08"
   },
   {
     "title": "【ぼうけん広場】12月18日（金） ぷちプレーパーク",
@@ -662,6 +640,18 @@
     "imageUrl": "https://wapia.jp/wp-content/uploads/2025/05/%E3%81%99%E3%81%BE%E3%81%84%E3%82%8B%E5%B7%A5%E6%88%BF-320x227.png",
     "description": "執筆者 wapia_main | 26年12月06日 | 総合児童センター , イベント ※上記日時に限り、シアターアリーナ内で飲食していただく事が可能です。 (パンだけではなく、お持ち込みいただいたお食事も可能です。) ※休館日：第二・第四 木曜日／メンテナンス休館／年末年始休館",
     "firstSeenAt": "2026-12-07"
+  },
+  {
+    "title": "わこう歌声ランド",
+    "url": "https://www.sunazalea.or.jp/event/20270105-%e3%82%8f%e3%81%93%e3%81%86%e6%ad%8c%e5%a3%b0%e3%83%a9%e3%83%b3%e3%83%89/",
+    "date": "2027-01-05",
+    "categories": [
+      "小ホール"
+    ],
+    "source": "サンアゼリア",
+    "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2026/12/A4たて_表面_20261024_pages-to-jpg-0001-214x300.jpg",
+    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
+    "firstSeenAt": "2026-12-08"
   },
   {
     "title": "【児童センター】 1月5日（火）GAME大会INシアターアリーナ",
@@ -821,6 +811,32 @@
     "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
   },
   {
+    "title": "【児童センター】 1月18日（月）キッズパークdeママリフレッシュ",
+    "url": "https://wapia.jp/mamarihu/",
+    "date": "2027-01-18",
+    "categories": [
+      "わぴあ",
+      "屋内"
+    ],
+    "source": "わぴあ",
+    "imageUrl": "https://wapia.jp/wp-content/uploads/2026/06/%E4%BC%81%E7%94%BB_%E3%83%9E%E3%83%9E%E3%83%AA%E3%83%95_202608-e1784084903917-320x227.jpg",
+    "description": "執筆者 wapia_main | 26年12月07日 | イベント 大人気の本プログラム！ 1歳～２歳のお子さまにおすすめです♪ あそびを通して、スポーツ能力を高めるためのヒントがたくさん！！ 講師と気軽に話をしたり、保育士が常駐しているので子育て中の小さな心配ごとの相談も！",
+    "firstSeenAt": "2026-12-08"
+  },
+  {
+    "title": "【児童センター】 1月18日 （月）室内キッズパークINシアターアリーナ",
+    "url": "https://wapia.jp/situnaiplaypark/",
+    "date": "2027-01-18",
+    "categories": [
+      "わぴあ",
+      "屋内"
+    ],
+    "source": "わぴあ",
+    "imageUrl": "https://wapia.jp/wp-content/uploads/2026/07/%E4%BC%81%E7%94%BB_%E5%AE%A4%E5%86%85_202608--e1784083327947-320x227.jpg",
+    "description": "執筆者 wapia_main | 26年12月07日 | イベント ※対象年齢以外のお子様も参加はできますが、特別プログラムの為、9：45～の「キッズパークdeママリフレッシュ」へのご参加をお勧めいたします。（ご参加される場合のお子様の安全確保は保護者の方にお願いしております。）",
+    "firstSeenAt": "2026-12-08"
+  },
+  {
     "title": "江上兄弟と細貝柊・水谷ヒカルの昭和歌謡コンサート",
     "url": "https://www.sunazalea.or.jp/event/20270120-%e6%b1%9f%e4%b8%8a%e5%85%84%e5%bc%9f%e3%81%a8%e7%b4%b0%e8%b2%9d%e6%9f%8a%e3%83%bb%e6%b0%b4%e8%b0%b7%e3%83%92%e3%82%ab%e3%83%ab%e3%81%ae%e6%98%ad%e5%92%8c%e6%ad%8c%e8%ac%a1%e3%82%b3%e3%83%b3%e3%82%b5/",
     "date": "2027-01-20",
@@ -866,6 +882,19 @@
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/02/サンアゼリア寄席古今亭志ん輔ol.jpg",
     "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
+  },
+  {
+    "title": "【本館】2月のブックスタート",
+    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010864/1014254.html",
+    "date": "2027-02-08",
+    "categories": [
+      "子ども・子育て",
+      "事前申込必要"
+    ],
+    "source": "和光市公式",
+    "description": "絵本はあかちゃんと楽しい時間を作ります。 ブックスタートでは、絵本の読み聞かせとわらべうたの紹介をし、絵本を1冊プレゼントします。 和光市在住で、ブックスタートに参加したことのない2023年4月以降に生まれたあかちゃんと保護者が対象です。 事前にお申込みの上、親子でご参加ください。",
+    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png",
+    "firstSeenAt": "2026-12-08"
   },
   {
     "title": "若返り学級",
