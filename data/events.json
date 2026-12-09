@@ -236,32 +236,6 @@
     "description": "昨年も多くの方にご来場いただいた、和光市商工会青年部主催のクリスマスフェスティバルが今年も開催されます！ 屋台・キッチンカーの出店はもちろん、毎年大好評のWAKOサンタのお菓子配りやミッション型スタンプラリーも行います！ 中止する場合は、和光市商工会青年部のHPとインスタグラムでお知らせいたします。"
   },
   {
-    "title": "若返り学級",
-    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004891/1009724/1009730.html",
-    "date": "2026-12-08",
-    "categories": [
-      "講座・教室（学ぶ・聞く）",
-      "健康・福祉・スポーツ"
-    ],
-    "source": "和光市公式",
-    "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 健康・福祉・スポーツ 健康で明るく生きがいある毎日をすごすことを目的に、教養講座、ものづくり、体操など様々な体験ができます。 2026年6月9日（火曜日） 、7月14日（火曜日） 、9月8日（火曜日） 、10月13日（火曜日） 、11月10日（火曜日） 、12月8日（火曜日） 2027年1月12日（火曜日） 、2月9日（火曜日）",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/009/730/ritomittuku.jpg"
-  },
-  {
-    "title": "ヘルシーライフスタイル教室（健康教室）",
-    "url": "https://www.city.wako.lg.jp/kenko/1004192/1010167/1012180.html",
-    "date": "2026-12-08",
-    "categories": [
-      "講座・教室（学ぶ・聞く）",
-      "体験（つくる・参加する）",
-      "健康・福祉・スポーツ",
-      "募集終了"
-    ],
-    "source": "和光市公式",
-    "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 体験（つくる・参加する） 健康・福祉・スポーツ 将来の生活習慣病発症や重症化の予防につなげるため、健康運動指導士や管理栄養士などの専門家が食事と運動の健康をサポートする健康教室を開催いたします。",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/012/180/hp.gazou.png"
-  },
-  {
     "title": "【中小機構】サイバーセキュリティ特別相談窓口の設置について",
     "url": "https://wako-sci.or.jp/archives/268918",
     "date": "2026/12/08",
@@ -555,6 +529,19 @@
     "firstSeenAt": "2026-12-08"
   },
   {
+    "title": "【本館】令和8年度あかちゃんと楽しむ絵本とわらべうた",
+    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010864/1013427.html",
+    "date": "2026-12-18",
+    "categories": [
+      "講座・教室（学ぶ・聞く）",
+      "子ども・子育て"
+    ],
+    "source": "和光市公式",
+    "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 子ども・子育て あかちゃん（対象：6カ月から2歳）と保護者を対象として、一緒に「わらべうた」や「手あそび」をしたり、絵本を読んだりします。 ※天候等により中止になる場合があります。その場合は図書館ホームページ等にてお知らせいたします。",
+    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png",
+    "firstSeenAt": "2026-12-09"
+  },
+  {
     "title": "【ぼうけん広場】12月18日（金） ぷちプレーパーク",
     "url": "https://wapia.jp/playpark/",
     "date": "2026-12-18",
@@ -649,7 +636,7 @@
       "小ホール"
     ],
     "source": "サンアゼリア",
-    "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2026/12/A4たて_表面_20261024_pages-to-jpg-0001-214x300.jpg",
+    "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/01/A4たて_表面_わこう歌声チラシ._第8弾_001_page-0001-213x300.jpg",
     "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
     "firstSeenAt": "2026-12-08"
   },
@@ -676,19 +663,6 @@
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2026/12/20270106ピアノ研究会参加者募集チラシ_圧縮_page-0001-212x300.jpg",
     "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
-    "firstSeenAt": "2026-12-04"
-  },
-  {
-    "title": "【児童センター】1月6日（水）冬休み宿題応援企画！！～みんなで書写会～",
-    "url": "https://wapia.jp/natuyasumi/",
-    "date": "2027-01-06",
-    "categories": [
-      "わぴあ",
-      "屋内"
-    ],
-    "source": "わぴあ",
-    "imageUrl": "https://wapia.jp/wp-content/uploads/2026/07/%E4%BC%81%E7%94%BB_2027%E5%86%AC%E4%BC%91%E3%81%BF%E5%AE%BF%E9%A1%8C%E5%BF%9C%E6%8F%B4-1-e1796024673476-320x227.jpg",
-    "description": "執筆者 wapia_main | 26年11月30日 | イベント お習字の得意な児童センタースタッフが宿題のサポートをします♪ ※習字道具、半紙、硬筆セットなど必要な道具を各自でご用意ください イベントのご予約にはe-moshicom（イー・モシコム）の新規会員登録が必要です。",
     "firstSeenAt": "2026-12-04"
   },
   {
