@@ -248,30 +248,6 @@
     "firstSeenAt": "2026-12-08"
   },
   {
-    "title": "はじめてのAI活用セミナー",
-    "url": "https://www.city.wako.lg.jp/jigyosha/koyo/1003450/1012958.html",
-    "date": "2026-12-09",
-    "categories": [
-      "講座・教室（学ぶ・聞く）",
-      "事前申込必要"
-    ],
-    "source": "和光市公式",
-    "description": "市民環境部 産業支援課 産業育成支援担当 〒351-0192 和光市広沢1-5 市役所6階 電話番号：048-424-9114 ファクス番号：048-464-1192 お問い合わせは専用フォームをご利用ください。",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/012/958/20261209_1.png"
-  },
-  {
-    "title": "こもれびプレーパーク",
-    "url": "https://www.seibu-green.co.jp/wako-jurin/event/2026102013183613201.html",
-    "date": "2026-12-09",
-    "categories": [
-      "公園",
-      "屋外"
-    ],
-    "source": "和光樹林公園",
-    "imageUrl": "https://www.seibu-green.co.jp/wako-jurin/files/29d3bc99193cb0b837fb8cc53f050ae5-181-330x237.jpg",
-    "description": "土や葉っぱにさわってみたり、草の上でゴロゴロしたり・・・自然の中の体験をお子さんと一緒に楽しみませんか？たき火コーナーも！"
-  },
-  {
     "title": "和光市民大学2026",
     "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1009680/1004930/1009683/1014047.html",
     "date": "2026-12-11",
@@ -437,7 +413,7 @@
     ],
     "source": "わぴあ",
     "imageUrl": "https://wapia.jp/wp-content/uploads/2026/12/image-e1796271440942-320x227.png",
-    "description": "執筆者 wapia_main | 26年12月03日 | イベント , 地域情報 2026年12月13日（日）【第1回わっ！こうじえん・マルシェ】が広沢原児童公園で開催されます。マルシェでは暖かいお鍋など地域のお店が10店舗出店します。また、同じエリアで市民参加のフリーマーケットが5区画出店しています。子供服やハンドメイド創作品等多数のアイテムが出品されます。皆様のご来園をお待ちしております。」",
+    "description": "執筆者 wapia_main | 26年12月03日 | イベント , 地域情報 【第1回わっ！こうじえん・マルシェ】が広沢原児童公園で開催されます。マルシェでは暖かいお鍋など地域のお店が10店舗出店します。また、同じエリアで市民参加のフリーマーケットが5区画出店しています。子供服やハンドメイド創作品等多数のアイテムが出品されます。皆様のご来園をお待ちしております。」",
     "firstSeenAt": "2026-12-04"
   },
   {
@@ -529,6 +505,19 @@
     "firstSeenAt": "2026-12-08"
   },
   {
+    "title": "LINEのきほん（スマホ）講座",
+    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004877/1009689/1011785.html",
+    "date": "2026-12-18",
+    "categories": [
+      "講座・教室（学ぶ・聞く）",
+      "体験（つくる・参加する）"
+    ],
+    "source": "和光市公式",
+    "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 体験（つくる・参加する） ①10時00分～12時00分 ②14時00分～16時00分 ※①、②は同じ内容です。 シニア、その他 和光市在住の方（成人）・スマートフォンにLINEが設定されている方",
+    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/011/785/linechirasi.jpg",
+    "firstSeenAt": "2026-12-10"
+  },
+  {
     "title": "【本館】令和8年度あかちゃんと楽しむ絵本とわらべうた",
     "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010864/1013427.html",
     "date": "2026-12-18",
@@ -553,6 +542,47 @@
     "imageUrl": "https://wapia.jp/wp-content/uploads/2024/12/image0-320x227.png",
     "description": "執筆者 wapia_main | 26年12月06日 | イベント ■持ち物：汚れてもいい服、着替えの洋服（必要であれば）、水分補給できるもの ■担当講師：猪瀬 知順（NPO法人 わこう子育てネットワーク）",
     "firstSeenAt": "2026-12-07"
+  },
+  {
+    "title": "クリスマスランチを作ろう",
+    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004877/1009689/1011545.html",
+    "date": "2026-12-19",
+    "categories": [
+      "講座・教室（学ぶ・聞く）",
+      "体験（つくる・参加する）",
+      "子ども・子育て",
+      "事前申込必要"
+    ],
+    "source": "和光市公式",
+    "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 体験（つくる・参加する） 子ども・子育て 市内在住・在学の小学1年生～6年生親子 兄弟姉妹の参加もOK！ メニュー：コーンピラフ、なんちゃってクリームシチュー、カップケーキ カップケーキにはクリスマスデコレーションをします。",
+    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png",
+    "firstSeenAt": "2026-12-10"
+  },
+  {
+    "title": "和太鼓体験教室(全9回)　全15回から全9回へ変更となりました",
+    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004909/1009733/1013655.html",
+    "date": "2026-12-19",
+    "categories": [
+      "講座・教室（学ぶ・聞く）",
+      "体験（つくる・参加する）",
+      "募集終了"
+    ],
+    "source": "和光市公式",
+    "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 体験（つくる・参加する） 2026年11月14日（土曜日） 、11月21日（土曜日） 、11月28日（土曜日） 、12月5日（土曜日） 、12月12日（土曜日） 、12月19日（土曜日） 2027年1月9日（土曜日） 、1月16日（土曜日） 、1月30日（土曜日）",
+    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png",
+    "firstSeenAt": "2026-12-10"
+  },
+  {
+    "title": "【本館】クリスマスおはなし会（令和8年12月19日）",
+    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010864/1014205.html",
+    "date": "2026-12-19",
+    "categories": [
+      "子ども・子育て"
+    ],
+    "source": "和光市公式",
+    "description": "大きな絵本や人形劇、パネルシアターなど、クリスマスおはなし会ならではの楽しいプログラムを ご用意してお待ちしています。 親子でぜひご参加ください。（お申し込みは不要です。直接会場に来てください。） 【午前 】 絵本 「もりのおふとん」 絵本 「クリスマスにはおくりもの」 大型絵本 「てぶくろ」 パネルシアター 「いないいないばあ」 人形劇 「ふたりのケーキづくり」",
+    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/014/205/20261218.jpg",
+    "firstSeenAt": "2026-12-10"
   },
   {
     "title": "サンアゼリア大ホールでスタインウェイ＆ベーゼンドルファーを弾いてみよう！特別編",
