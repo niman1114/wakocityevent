@@ -212,18 +212,6 @@
     "description": "和光市役所周辺および和光市立第二中学校などを会場として、2026年11月8日に「2026和光市民まつり」が開催されます。今年の市民まつりでは数十年ぶりとなる熱気球の掲揚が実施されるほか、例年5月に開催されていた「わこらぼまつり」も同日開催され、一日..."
   },
   {
-    "title": "サンアゼリアミニアートギャラリー 鈴木 美恵子 作品展",
-    "url": "https://www.sunazalea.or.jp/event/20261203-%e3%82%b5%e3%83%b3%e3%82%a2%e3%82%bc%e3%83%aa%e3%82%a2%e3%83%9f%e3%83%8b%e3%82%a2%e3%83%bc%e3%83%88%e3%82%ae%e3%83%a3%e3%83%a9%e3%83%aa%e3%83%bc-%e9%88%b4%e6%9c%a8-%e7%be%8e%e6%81%b5%e5%ad%90/",
-    "date": "2026-12-03",
-    "categories": [
-      "展示棟ガラスケース内"
-    ],
-    "source": "サンアゼリア",
-    "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2026/12/サンアゼリアアートギャラリー宣伝.jpg",
-    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
-    "firstSeenAt": "2026-12-04"
-  },
-  {
     "title": "WAKOクリスマスフェスティバル2026",
     "url": "https://www.city.wako.lg.jp/jigyosha/1012711/1012741/1013025.html",
     "date": "2026-12-06",
@@ -258,47 +246,6 @@
     "imageUrl": "https://goguynet.jp/wp-content/uploads/sites/85/2026/07/PXL_20260719_064042135.jpg",
     "description": "和光市本町の和光市駅近くに、スパイスカレー専門店「カレーストアーサンズイ」が2026年12月9日（水）に本オープンしました。ひとまず今月12月は日曜と月曜が定休日となるようです。東長崎の飲食店「氵（さんずい）」が監修するポークビンダルーを中心に、...",
     "firstSeenAt": "2026-12-12"
-  },
-  {
-    "title": "外国文化講座「楽しいリズム英語体験」",
-    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004891/1009724/1009732.html",
-    "date": "2026-12-13",
-    "categories": [
-      "講座・教室（学ぶ・聞く）"
-    ],
-    "source": "和光市公式",
-    "description": "「英語を話してみたいけれど自信がない・・・」「何から始めればいいのかわからない・・・」 そんな方にぴったり！日本人が英語を話せるようになるコツを伝授します。 11月2日（火曜日）9時00分から坂下公民館窓口又は電話で。 教育委員会 生涯学習課 坂下公民館 〒351-0115 和光市新倉3-4-18 電話番号：048-464-5230 ファクス番号：048-461-3429 お問い合わせは専用フォームをご利用ください。",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/009/732/rhythm.jpg",
-    "firstSeenAt": "2026-12-04"
-  },
-  {
-    "title": "【分館】12/13（日曜日）英語おはなし会 Peek'n See!「Journey to Hanukkah　ひかりのおまつり、ハヌカ！」",
-    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010881/1014163.html",
-    "date": "2026-12-13",
-    "categories": [
-      "講座・教室（学ぶ・聞く）",
-      "子ども・子育て",
-      "事前申込必要"
-    ],
-    "source": "和光市公式",
-    "description": "和光市図書館下新倉分館にて「英語おはなし会Peek",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/014/163/poster_1213hanukkah.jpg",
-    "firstSeenAt": "2026-12-04"
-  },
-  {
-    "title": "【分館】令和8年度英語おはなし会 Peek'n See!",
-    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010881/1013335.html",
-    "date": "2026-12-13",
-    "categories": [
-      "講座・教室（学ぶ・聞く）",
-      "体験（つくる・参加する）",
-      "子ども・子育て",
-      "事前申込必要"
-    ],
-    "source": "和光市公式",
-    "description": "図書館下新倉分館では、大好評の「英語おはなし会Peek",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/013/335/r8_peeknsee_posterrev.jpg",
-    "firstSeenAt": "2026-12-04"
   },
   {
     "title": "和光市民大学2026",
@@ -556,6 +503,19 @@
     "imageUrl": null,
     "description": null,
     "firstSeenAt": "2026-12-03"
+  },
+  {
+    "title": "理化学研究所 子ども科学教室",
+    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1009680/1004930/1009781.html",
+    "date": "2026-12-23",
+    "categories": [
+      "講座・教室（学ぶ・聞く）",
+      "募集終了"
+    ],
+    "source": "和光市公式",
+    "description": "市では、子どもたちを対象に、理化学研究所が保有する最先端の科学技術や施設に触れる機会を提供し、ものを作る楽しさや科学に対する興味や関心を深めることを目的として、理化学研究所と共催で、子ども科学教室を開催しています。 2 講座の様子を個人が特定されないよう配慮し撮影します。ご了承の上お申し込みください。",
+    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/009/781/jikken.jpg",
+    "firstSeenAt": "2026-12-14"
   },
   {
     "title": "サンアゼリアBST　消えたメロディーと開演クライシス",
