@@ -15,12 +15,12 @@ const geistMono = Geist_Mono({
 const SITE_URL = "https://wakocityevent.vercel.app";
 const SITE_NAME = "和光市のイベント情報";
 const DESCRIPTION =
-  "和光市・和光樹林公園・サンアゼリア・図書館・商工会・駅前マルシェなど、和光市周辺の最新イベント情報を毎日自動更新でまとめたポータルサイト。マルシェ・コンサート・子育て・講座・お祭りを一覧でチェックできます。";
+  "和光市のマルシェ・お祭り・コンサート・子育てイベントを日付順に一覧。サンアゼリア・和光樹林公園・図書館・駅前マルシェなどの公式情報を毎日自動で集めて更新しています。今週末のおでかけ探しに。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "和光市のイベント情報 | Wako Events",
+    default: "和光市のイベント情報まとめ｜マルシェ・お祭り・子育て・コンサート【毎日更新】",
     template: "%s | 和光市のイベント情報",
   },
   description: DESCRIPTION,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "和光市のイベント情報 | Wako Events",
+    title: "和光市のイベント情報まとめ｜マルシェ・お祭り・子育て・コンサート【毎日更新】",
     description: DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "和光市のイベント情報 | Wako Events",
+    title: "和光市のイベント情報まとめ｜マルシェ・お祭り・子育て・コンサート【毎日更新】",
     description: DESCRIPTION,
   },
   verification: {
