@@ -273,19 +273,6 @@
     "firstSeenAt": "2026-12-16"
   },
   {
-    "title": "【分館】令和8年度ひまわりおはなし会",
-    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010881/1013317.html",
-    "date": "2026-12-16",
-    "categories": [
-      "講座・教室（学ぶ・聞く）",
-      "子ども・子育て"
-    ],
-    "source": "和光市公式",
-    "description": "和光市図書館下新倉分館では、8月を除く原則毎週第3水曜日に、ひまわり俱楽部による小学生向けの「ひまわりおはなし会」を行っています。申し込みは不要です。ぜひ放課後に遊びにきてください。",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/013/317/r8himawari_poster.jpg",
-    "firstSeenAt": "2026-12-07"
-  },
-  {
     "title": "【本館】令和8年度　図書館の本をスマホでらくらく予約Day",
     "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010864/1013705.html",
     "date": "2026-12-17",
@@ -465,17 +452,6 @@
     "description": "ボランティアグループWonder Clubによる、英語絵本の読み聞かせや英語の歌を楽しむイベントを行います。子どもから大人までぜひ、お気軽にご参加ください。 「Christmas-クリスマスのおはなし-」をテーマに、英語の絵本を読み聞かせします。",
     "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/014/199/wonderr81220.jpg",
     "firstSeenAt": "2026-12-11"
-  },
-  {
-    "title": "【和光市】サミットストア内の「コルモピア シーアイハイツ和光店」が12月20日18時で閉店へ。店内全品20%OFFの閉店セールが開催中！",
-    "url": "https://asaka-wako.goguynet.jp/2026/11/15/shimamura-2/",
-    "date": "2026-12-20",
-    "categories": [
-      "地域ニュース"
-    ],
-    "source": "号外NET",
-    "imageUrl": "https://goguynet.jp/wp-content/uploads/sites/85/2026/09/IMG20230419145117-1.jpg",
-    "description": "和光市や志木市周辺にお住まいで、普段のお買い物やお得な情報をお探しの読者へ大切なお知らせです。和光市本町のサミットストア シーアイハイツ和光店2階にある衣料品店「コルモピア シーアイハイツ和光店」が、2026年12月20日（日）18時をもって閉店する..."
   },
   {
     "title": "第4回 大きな蚤の市",
@@ -670,8 +646,7 @@
       "祭り・催し"
     ],
     "source": "和光市公式",
-    "description": "令和9年1月10日（日曜日）和光市立北原小学校にて令和9年和光市消防出初式を開催します。 当日は和光市消防団をはじめ、和光消防署、和光市防火安全協会、和光市女性防火クラブ、地域自治会・自主防災組織が一体となり、消防出初式を開催します。 また、炊出しや起震車による地震体験もできますので、ぜひお越しください。",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/014/264/r9kousin.jpg",
+    "description": null,
     "firstSeenAt": "2026-12-16"
   },
   {
@@ -682,8 +657,7 @@
       "祭り・催し"
     ],
     "source": "和光市公式",
-    "description": "※式典の進行状況により多少前後することがあります 受付：12時45分～ 平成18年4月2日～平成19年4月1日生まれの人 和光市では民法改正による成年年齢引き下げ後も、引き続き20歳の方を対象に実施します。 詳しくは下記リンク先をご覧ください",
-    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png"
+    "description": null
   },
   {
     "title": "サンアゼリア吹奏楽フェスティバル　第14回ニューイヤーコンサートin和光",
