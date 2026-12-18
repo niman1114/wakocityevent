@@ -57,17 +57,6 @@
     "description": "和光市駅前に、市内事業者を中心に10店舗（キッチンカー9台）が出店します！ 市民環境部 産業支援課 産業育成支援担当 〒351-0192 和光市広沢1-5 市役所6階 電話番号：048-424-9114 ファクス番号：048-464-1192 お問い合わせは専用フォームをご利用ください。"
   },
   {
-    "title": "10/18「わこう つながる駅前マルシェ」開催！",
-    "url": "https://wako-sci.or.jp/archives/268852",
-    "date": "2026/10/09",
-    "categories": [
-      "商工会"
-    ],
-    "source": "和光市商工会",
-    "imageUrl": "https://wako-sci.or.jp/wp-content/themes/theme115/images/topnav_01.png",
-    "description": "10/18「わこう つながる駅前マルシェ」開催！ - Wako Society of Commerce and Industry"
-  },
-  {
     "title": "【和光市】市内初の花火大会！10月12日に「秋の花火祭り」音楽にあわせて約600発が上がる！和光スポーツアイランドで開催決定",
     "url": "https://asaka-wako.goguynet.jp/2026/09/16/goguynet/",
     "date": "2026-10-12",
@@ -273,29 +262,16 @@
     "firstSeenAt": "2026-12-16"
   },
   {
-    "title": "【本館】令和8年度　図書館の本をスマホでらくらく予約Day",
-    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010864/1013705.html",
-    "date": "2026-12-17",
+    "title": "埼玉県「企業向けオンデマンド型外国人材雇用講座」について",
+    "url": "https://wako-sci.or.jp/archives/268924",
+    "date": "2026/12/17",
     "categories": [
-      "講座・教室（学ぶ・聞く）"
+      "商工会"
     ],
-    "source": "和光市公式",
-    "description": "スマートフォンを使って図書館の本を予約する方法や、図書館ホームページの利用方法、その他インターネットを使った図書館サービスについて、図書館司書が1対1で丁寧にご説明します。 2026年4月16日（木曜日） 、5月21日（木曜日） 、6月18日（木曜日） 、7月16日（木曜日） 、9月17日（木曜日） 、10月15日（木曜日） 、11月19日（木曜日） 、12月17日（木曜日） 2027年1月21日（木曜日） 、2月18日（木曜日） 、3月18日（木曜日）",
-    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png",
-    "firstSeenAt": "2026-12-08"
-  },
-  {
-    "title": "【分館】令和8年度ブックスタート",
-    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010881/1013547.html",
-    "date": "2026-12-17",
-    "categories": [
-      "子ども・子育て",
-      "事前申込必要"
-    ],
-    "source": "和光市公式",
-    "description": "【分館】令和8年度ブックスタートを開催します",
-    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png",
-    "firstSeenAt": "2026-12-08"
+    "source": "和光市商工会",
+    "imageUrl": "https://wako-sci.or.jp/wp-content/themes/theme115/images/topnav_01.png",
+    "description": "埼玉県「企業向けオンデマンド型外国人材雇用講座」について - Wako Society of Commerce and Industry",
+    "firstSeenAt": "2026-12-18"
   },
   {
     "title": "【市議会】議会運営委員会（令和8年12月18日）",
@@ -646,7 +622,8 @@
       "祭り・催し"
     ],
     "source": "和光市公式",
-    "description": null,
+    "description": "令和9年1月10日（日曜日）和光市立北原小学校にて令和9年和光市消防出初式を開催します。 当日は和光市消防団をはじめ、和光消防署、和光市防火安全協会、和光市女性防火クラブ、地域自治会・自主防災組織が一体となり、消防出初式を開催します。 また、炊出しや起震車による地震体験もできますので、ぜひお越しください。",
+    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/014/264/r9kousin.jpg",
     "firstSeenAt": "2026-12-16"
   },
   {
@@ -657,7 +634,8 @@
       "祭り・催し"
     ],
     "source": "和光市公式",
-    "description": null
+    "description": "※式典の進行状況により多少前後することがあります 受付：12時45分～ 平成18年4月2日～平成19年4月1日生まれの人 和光市では民法改正による成年年齢引き下げ後も、引き続き20歳の方を対象に実施します。 詳しくは下記リンク先をご覧ください",
+    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png"
   },
   {
     "title": "サンアゼリア吹奏楽フェスティバル　第14回ニューイヤーコンサートin和光",
@@ -741,7 +719,7 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/02/サンアゼリア寄席古今亭志ん輔ol.jpg",
-    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
+    "description": null
   },
   {
     "title": "和光市防犯リーダー養成講座",
@@ -790,7 +768,7 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/02/公演チラシ1216-200x300.jpg",
-    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
+    "description": null,
     "firstSeenAt": "2026-12-16"
   },
   {
@@ -802,7 +780,7 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/02/OnoderaOmote1125_ol-212x300.jpg",
-    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
+    "description": null
   },
   {
     "title": "管絃樂團“響”第39回定期演奏会",
@@ -813,7 +791,7 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "/asset/img/photo_dummy.jpg",
-    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
+    "description": null,
     "firstSeenAt": "2026-12-12"
   },
   {
@@ -825,7 +803,7 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/03/シンペイ歌こそすべてomote-212x300.jpg",
-    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
+    "description": null
   },
   {
     "title": "海援隊 トーク＆ライブ2027",
@@ -836,7 +814,7 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/05/2校-海援隊_A4_和光_1214--215x300.jpg",
-    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
+    "description": null,
     "firstSeenAt": "2026-12-16"
   },
   {
@@ -848,6 +826,6 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/06/中村雅俊-213x300.jpg",
-    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
+    "description": null
   }
 ]
