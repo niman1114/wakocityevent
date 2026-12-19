@@ -274,44 +274,6 @@
     "firstSeenAt": "2026-12-18"
   },
   {
-    "title": "【市議会】議会運営委員会（令和8年12月18日）",
-    "url": "https://www.city.wako.lg.jp/shisei/1006222/1006223/1013098.html",
-    "date": "2026-12-18",
-    "categories": [
-      "その他"
-    ],
-    "source": "和光市公式",
-    "description": "議会運営委員会の開催日・記録・資料等は、次のページからご覧ください。 議会事務局 議事課 議事調査担当 〒351-0192 和光市広沢1-5 議事堂2階 電話番号：048-424-9108 ファクス番号：048-464-1234 お問い合わせは専用フォームをご利用ください。",
-    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png",
-    "firstSeenAt": "2026-12-16"
-  },
-  {
-    "title": "LINEのきほん（スマホ）講座",
-    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004877/1009689/1011785.html",
-    "date": "2026-12-18",
-    "categories": [
-      "講座・教室（学ぶ・聞く）",
-      "体験（つくる・参加する）"
-    ],
-    "source": "和光市公式",
-    "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 体験（つくる・参加する） ①10時00分～12時00分 ②14時00分～16時00分 ※①、②は同じ内容です。 シニア、その他 和光市在住の方（成人）・スマートフォンにLINEが設定されている方",
-    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/011/785/linechirasi.jpg",
-    "firstSeenAt": "2026-12-10"
-  },
-  {
-    "title": "【本館】令和8年度あかちゃんと楽しむ絵本とわらべうた",
-    "url": "https://www.city.wako.lg.jp/kosodate/tosho/1010864/1013427.html",
-    "date": "2026-12-18",
-    "categories": [
-      "講座・教室（学ぶ・聞く）",
-      "子ども・子育て"
-    ],
-    "source": "和光市公式",
-    "description": "イベントカテゴリ： 講座・教室（学ぶ・聞く） 子ども・子育て あかちゃん（対象：6カ月から2歳）と保護者を対象として、一緒に「わらべうた」や「手あそび」をしたり、絵本を読んだりします。 ※天候等により中止になる場合があります。その場合は図書館ホームページ等にてお知らせいたします。",
-    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png",
-    "firstSeenAt": "2026-12-09"
-  },
-  {
     "title": "【ぼうけん広場】12月18日（金） ぷちプレーパーク",
     "url": "https://wapia.jp/playpark/",
     "date": "2026-12-18",
@@ -444,6 +406,18 @@
     "firstSeenAt": "2026-12-03"
   },
   {
+    "title": "【市議会】議会運営委員会（令和8年12月21日）",
+    "url": "https://www.city.wako.lg.jp/shisei/1006222/1006223/1013098.html",
+    "date": "2026-12-21",
+    "categories": [
+      "その他"
+    ],
+    "source": "和光市公式",
+    "description": "議会運営委員会の開催日・記録・資料等は、次のページからご覧ください。 議会事務局 議事課 議事調査担当 〒351-0192 和光市広沢1-5 議事堂2階 電話番号：048-424-9108 ファクス番号：048-464-1234 お問い合わせは専用フォームをご利用ください。",
+    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png",
+    "firstSeenAt": "2026-12-19"
+  },
+  {
     "title": "理化学研究所 子ども科学教室",
     "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1009680/1004930/1009781.html",
     "date": "2026-12-23",
@@ -492,6 +466,19 @@
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2026/12/消えたメロディーと開演クライシスイメージロゴre2.jpg",
     "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
+  },
+  {
+    "title": "冬休み書初め教室",
+    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004877/1009689/1012967.html",
+    "date": "2026-12-28",
+    "categories": [
+      "講座・教室（学ぶ・聞く）",
+      "事前申込必要"
+    ],
+    "source": "和光市公式",
+    "description": "①午前9時30分から午前11時30分まで ②午後1時00分から午後3時00分まで ※①、②は同じ内容です。 ※書き終わった人から解散となります。 12月2日（水曜）9時から12月13日（日曜）まで電子申請、電話、窓口で受付（申込多数抽選） ※定員に達しない場合は、その後も電話、窓口で受付けます。",
+    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png",
+    "firstSeenAt": "2026-12-19"
   },
   {
     "title": "わこう歌声ランド",
@@ -719,7 +706,7 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/02/サンアゼリア寄席古今亭志ん輔ol.jpg",
-    "description": null
+    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
   },
   {
     "title": "和光市防犯リーダー養成講座",
@@ -768,7 +755,7 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/02/公演チラシ1216-200x300.jpg",
-    "description": null,
+    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
     "firstSeenAt": "2026-12-16"
   },
   {
@@ -780,7 +767,7 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/02/OnoderaOmote1125_ol-212x300.jpg",
-    "description": null
+    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
   },
   {
     "title": "管絃樂團“響”第39回定期演奏会",
@@ -791,7 +778,7 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "/asset/img/photo_dummy.jpg",
-    "description": null,
+    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
     "firstSeenAt": "2026-12-12"
   },
   {
@@ -803,7 +790,7 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/03/シンペイ歌こそすべてomote-212x300.jpg",
-    "description": null
+    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
   },
   {
     "title": "海援隊 トーク＆ライブ2027",
@@ -814,7 +801,7 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/05/2校-海援隊_A4_和光_1214--215x300.jpg",
-    "description": null,
+    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
     "firstSeenAt": "2026-12-16"
   },
   {
@@ -826,6 +813,6 @@
     ],
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/06/中村雅俊-213x300.jpg",
-    "description": null
+    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
   }
 ]
