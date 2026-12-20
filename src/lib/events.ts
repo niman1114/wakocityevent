@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { assignGenresToEvents, type Event } from './genreMapping';
 import { eventSlug } from './slug';
+import { isNoiseEvent } from './noise';
 
 export { eventSlug };
 
@@ -11,7 +12,7 @@ export function getAllEvents(): Event[] {
     try {
         const fileContents = fs.readFileSync(filePath, 'utf8');
         const events: Event[] = JSON.parse(fileContents);
-        return assignGenresToEvents(events);
+        return assignGenresToEvents(events.filter((e) => !isNoiseEvent(e)));
     } catch (error) {
         console.error('Error reading events file:', error);
         return [];

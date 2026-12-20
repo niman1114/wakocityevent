@@ -4,6 +4,8 @@ import path from 'path';
 import { enrichWithDescriptions } from './descriptions';
 import { eventSlug } from '../lib/slug';
 import { todayJst } from '../lib/freshness';
+import { isNoiseEvent } from '../lib/noise';
+import { manualSeedEvents, crawlKeitora, crawlNabe, crawlKoho } from './extraSources';
 
 const BASE_URL = 'https://www.city.wako.lg.jp';
 const START_URL = 'https://www.city.wako.lg.jp/event_calendar.html';
@@ -158,8 +160,51 @@ async function crawl() {
                 }).filter(e => e !== null);
             });
 
-            console.log(`Found ${azaleaEvents.length} events from Sun Azalea.`);
-            allEvents.push(...azaleaEvents);
+            // 複数日開催の展開: 一覧の data-date は初日のみのため、
+            // 直近90日以内の公演は詳細ページの「開催日」欄を見て日付ごとに展開する
+            const expandedAzalea: Event[] = [];
+            const azaleaHorizon = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+            for (const ev of azaleaEvents) {
+                const dates = new Set<string>([ev.date]);
+                if (ev.date <= azaleaHorizon) {
+                    try {
+                        await page.goto(ev.url, { waitUntil: 'domcontentloaded' });
+                        const bodyText = await page.evaluate(() => document.body ? (document.body.textContent || '') : '');
+                        const idx = bodyText.indexOf('開催日');
+                        const scope = idx >= 0 ? bodyText.slice(idx, idx + 200) : '';
+                        const baseYear = parseInt(ev.date.slice(0, 4));
+                        const baseMonth = parseInt(ev.date.slice(5, 7));
+                        // 「12月19日(土)・12月20日(日)」「12月19日〜21日」等
+                        const dateRe = /(\d{1,2})月(\d{1,2})日/g;
+                        let dm: RegExpExecArray | null;
+                        let lastMonth = baseMonth;
+                        while ((dm = dateRe.exec(scope)) !== null) {
+                            const mo = parseInt(dm[1]);
+                            const da = parseInt(dm[2]);
+                            const yr = mo < baseMonth - 6 ? baseYear + 1 : baseYear;
+                            lastMonth = mo;
+                            dates.add(`${yr}-${String(mo).padStart(2, '0')}-${String(da).padStart(2, '0')}`);
+                            // 「〜21日」形式の終了日
+                            const tail = scope.slice(dm.index + dm[0].length);
+                            const rangeTail = tail.match(/^\s*[〜～~\-ー]\s*(\d{1,2})日/);
+                            if (rangeTail) {
+                                const endDay = parseInt(rangeTail[1]);
+                                for (let dnum = da + 1; dnum <= endDay && dnum - da <= 14; dnum++) {
+                                    dates.add(`${yr}-${String(lastMonth).padStart(2, '0')}-${String(dnum).padStart(2, '0')}`);
+                                }
+                            }
+                            if (dates.size > 14) break;
+                        }
+                    } catch (e) {
+                        // 詳細取得失敗時は初日のみで続行
+                    }
+                }
+                for (const date of [...dates].sort().slice(0, 14)) {
+                    expandedAzalea.push({ ...ev, date });
+                }
+            }
+            console.log(`Found ${azaleaEvents.length} events from Sun Azalea (${expandedAzalea.length} after multi-day expansion).`);
+            allEvents.push(...expandedAzalea);
 
         } catch (error) {
             console.error('Error crawling Sun Azalea:', error);
@@ -185,8 +230,17 @@ async function crawl() {
                     const href = linkElem ? linkElem.getAttribute('href') : null;
 
                     if (match && href) {
-                        const dateStr = match[1]; // YYYY/MM/DD
                         const title = match[2];
+                        // トピックスの日付は掲載日。開催系キーワードがあり、
+                        // タイトル内に開催日（M月D日）があるものだけをイベント化する
+                        if (!/開催|マルシェ|フェスティバル|祭|コンサート|イベント/.test(title)) return;
+                        const dm = title.match(/(\d{1,2})月(\d{1,2})日/);
+                        if (!dm) return;
+                        const postYear = parseInt(match[1].slice(0, 4));
+                        const postMonth = parseInt(match[1].slice(5, 7));
+                        const evMonth = parseInt(dm[1]);
+                        const evYear = evMonth < postMonth - 6 ? postYear + 1 : postYear;
+                        const dateStr = `${evYear}/${dm[1]}/${dm[2]}`;
 
                         // Convert date to YYYY年M月D日 format to match others if needed, 
                         // or keep as is. The current UI handles strings.
@@ -294,36 +348,51 @@ async function crawl() {
                     const container = a.closest('li') || a.closest('article') || a.parentElement;
                     const text = container ? (container.textContent || '') : '';
 
-                    // 「開催日：7月25日」のような表記から月日を取得
+                    // 「開催日：7月25日」「1月9日〜11日」のような表記から月日（期間）を取得
                     const m = text.match(/(\d{1,2})月(\d{1,2})日/);
                     if (!m) return;
-                    const month = m[1].padStart(2, '0');
-                    const day = m[2].padStart(2, '0');
+                    const startMonth = parseInt(m[1]);
+                    const startDay = parseInt(m[2]);
+
+                    // 期間表記（〜M月D日 / 〜D日）があれば終了日も取る
+                    const rangeM = text.slice((m.index || 0) + m[0].length)
+                        .match(/^\s*[〜～~\-ー]\s*(?:(\d{1,2})月)?(\d{1,2})日/);
+                    const endMonth = rangeM ? (rangeM[1] ? parseInt(rangeM[1]) : startMonth) : startMonth;
+                    const endDay = rangeM ? parseInt(rangeM[2]) : startDay;
 
                     // 年の推定: 当年で組んで60日以上過去なら翌年扱い
                     let year = currentYear;
-                    let d = new Date(`${year}-${month}-${day}T00:00:00`);
-                    if (d.getTime() < now.getTime() - 60 * 24 * 3600 * 1000) {
+                    const probe = new Date(year, startMonth - 1, startDay);
+                    if (probe.getTime() < now.getTime() - 60 * 24 * 3600 * 1000) {
                         year = currentYear + 1;
                     }
-                    const dateStr = `${year}-${month}-${day}`;
 
                     const fullUrl = rawHref.startsWith('http') ? rawHref : 'https://www.seibu-green.co.jp' + rawHref;
-                    if (seen.has(fullUrl)) return;
-                    seen.add(fullUrl);
 
                     const img = container ? container.querySelector('img') : null;
                     let imageUrl: string | null = img ? img.getAttribute('src') : null;
                     if (imageUrl && imageUrl.startsWith('/')) imageUrl = 'https://www.seibu-green.co.jp' + imageUrl;
 
-                    events.push({
-                        title,
-                        url: fullUrl,
-                        date: dateStr,
-                        categories: ['公園', '屋外'],
-                        source: '和光樹林公園',
-                        imageUrl
-                    });
+                    // 複数日開催は各日に展開する（「今日」ページに出るように。最大14日）
+                    const start = new Date(year, startMonth - 1, startDay);
+                    let end = new Date(year, endMonth - 1, endDay);
+                    if (end.getTime() < start.getTime()) end = new Date(year + 1, endMonth - 1, endDay);
+                    const spanDays = Math.min(14, Math.round((end.getTime() - start.getTime()) / 86400000) + 1);
+                    for (let k = 0; k < spanDays; k++) {
+                        const d = new Date(start.getTime() + k * 86400000);
+                        const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                        const key = `${fullUrl}|${dateStr}`;
+                        if (seen.has(key)) continue;
+                        seen.add(key);
+                        events.push({
+                            title,
+                            url: fullUrl,
+                            date: dateStr,
+                            categories: ['公園', '屋外'],
+                            source: '和光樹林公園',
+                            imageUrl
+                        });
+                    }
                 });
                 return events;
             });
@@ -512,8 +581,10 @@ async function crawl() {
                         };
                     });
                     if (!info.dm) continue;
+                    if (link.title.includes('【終了しました】')) continue;
                     const dateStr = `${info.dm[0]}-${info.dm[1].padStart(2, '0')}-${info.dm[2].padStart(2, '0')}`;
-                    const title = link.title.replace(/^【終了しました】/, '').trim();
+                    if (dateStr < todayJst()) continue;
+                    const title = link.title.trim();
                     let imageUrl: string | null = info.img;
                     if (imageUrl && imageUrl.startsWith('/')) imageUrl = 'https://www.city.wako.lg.jp' + imageUrl;
                     allEvents.push({
@@ -644,6 +715,43 @@ async function crawl() {
         } catch (e) {
             console.error('Error crawling Okina Nominoichi:', e);
         }
+
+        // --- 追加情報源: 手動シード / 軽トラ市 / ほっこり鍋 / 広報わこう ---
+        try {
+            const seeds = manualSeedEvents(todayJst());
+            allEvents.push(...seeds);
+            console.log(`Manual seeds: ${seeds.length} event(s).`);
+        } catch (e) {
+            console.error('Error adding manual seeds:', e);
+        }
+        try {
+            const keitora = await crawlKeitora(todayJst());
+            allEvents.push(...keitora);
+            console.log(`Keitora-ichi: ${keitora.length} event(s).`);
+        } catch (e) {
+            console.error('Error crawling Keitora-ichi:', e);
+        }
+        try {
+            const nabe = await crawlNabe(todayJst());
+            allEvents.push(...nabe);
+            console.log(`Hokkori-nabe: ${nabe.length} event(s).`);
+        } catch (e) {
+            console.error('Error crawling Hokkori-nabe:', e);
+        }
+        try {
+            const koho = await crawlKoho(todayJst());
+            allEvents.push(...koho);
+            console.log(`Koho Wako: ${koho.length} event(s).`);
+        } catch (e) {
+            console.error('Error crawling Koho Wako:', e);
+        }
+
+        // ノイズ除外（市議会・相談・汎用タイトル等。表示側でも二重に除外する）
+        const beforeNoise = allEvents.length;
+        const kept = allEvents.filter((ev) => !isNoiseEvent(ev));
+        allEvents.length = 0;
+        allEvents.push(...kept);
+        console.log(`Noise filter: removed ${beforeNoise - allEvents.length} event(s).`);
 
         // 重複イベントの名寄せ（同一日付＋正規化タイトル。複数ソースに跨る重複を除去）
         const normalizeTitle = (t: string) => t

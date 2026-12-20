@@ -3,6 +3,7 @@ import path from 'path';
 import type { Metadata } from 'next';
 import ClientPage from '../ClientPage';
 import { assignGenresToEvents, type Event } from '@/lib/genreMapping';
+import { isNoiseEvent } from '@/lib/noise';
 
 export const metadata: Metadata = {
     title: '過去のイベント',
@@ -14,7 +15,7 @@ async function getPastEvents(): Promise<Event[]> {
     const filePath = path.join(process.cwd(), 'data', 'events.json');
     try {
         const fileContents = fs.readFileSync(filePath, 'utf8');
-        const events: Event[] = JSON.parse(fileContents);
+        const events: Event[] = (JSON.parse(fileContents) as Event[]).filter(e => !isNoiseEvent(e));
 
         // Get today's date at 00:00:00
         const today = new Date();
