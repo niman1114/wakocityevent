@@ -316,7 +316,13 @@ export default function ClientPage({ events, intro, showDateFilters = false }: C
                             ))}
                         </div>
                     </nav>
-                    <div className="mb-8">
+                    <div className="mb-8 flex flex-wrap justify-center gap-x-6 gap-y-2">
+                        <a href="/today" className="text-sm text-gray-500 hover:text-gray-900 transition-colors border-b border-transparent hover:border-gray-300 pb-0.5">
+                            今日のイベント
+                        </a>
+                        <a href="/weekend" className="text-sm text-gray-500 hover:text-gray-900 transition-colors border-b border-transparent hover:border-gray-300 pb-0.5">
+                            今週末のイベント
+                        </a>
                         <a href="/past" className="text-sm text-gray-500 hover:text-gray-900 transition-colors border-b border-transparent hover:border-gray-300 pb-0.5">
                             過去のイベントを見る
                         </a>
