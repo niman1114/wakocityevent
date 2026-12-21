@@ -5,7 +5,7 @@ import { enrichWithDescriptions } from './descriptions';
 import { eventSlug } from '../lib/slug';
 import { todayJst } from '../lib/freshness';
 import { isNoiseEvent } from '../lib/noise';
-import { manualSeedEvents, crawlKeitora, crawlNabe, crawlKoho } from './extraSources';
+import { manualSeedEvents, crawlKeitora, crawlNabe, crawlKoho, suppressKohoDuplicates } from './extraSources';
 
 const BASE_URL = 'https://www.city.wako.lg.jp';
 const START_URL = 'https://www.city.wako.lg.jp/event_calendar.html';
@@ -773,6 +773,14 @@ async function crawl() {
         allEvents.length = 0;
         allEvents.push(...deduped);
         console.log(`Deduplicated: removed ${removed} duplicate(s), ${allEvents.length} remain.`);
+
+        // 広報わこう由来の短縮タイトル・日付ずれ重複を他ソース優先で抑制
+        const kohoSuppressed = suppressKohoDuplicates(allEvents);
+        if (kohoSuppressed.length !== allEvents.length) {
+            console.log(`Koho duplicates suppressed: ${allEvents.length - kohoSuppressed.length} event(s).`);
+            allEvents.length = 0;
+            allEvents.push(...kohoSuppressed);
+        }
 
         // Sort all events by date
         allEvents.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());

@@ -19,10 +19,40 @@ function normalizeDigits(s: string): string {
     return s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
 }
 
+// 自治体サイトのWAFが素のNode fetch（UA: node）を弾く場合があるためブラウザ風UAを付ける。
+// 失敗時は黙って0件にせず、どの段階で落ちたか必ずログに残す。
+const FETCH_HEADERS = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+    'Accept-Language': 'ja,en;q=0.8',
+};
+
+async function fetchWithLog(label: string, url: string, timeoutMs: number): Promise<Response | null> {
+    try {
+        const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), headers: FETCH_HEADERS });
+        if (!res.ok) {
+            console.warn(`[extraSources] ${label}: HTTP ${res.status} ${url}`);
+            return null;
+        }
+        return res;
+    } catch (e) {
+        console.warn(`[extraSources] ${label}: fetch failed ${url}:`, e instanceof Error ? e.message : e);
+        return null;
+    }
+}
+
 // ---------- 手動シード ----------
 // 公式クロールで拾えない主要イベント。開催日を過ぎたら自動で落ちる。
 // 追加する場合は出典URLと開催日を必ず入れること。
 const MANUAL_SEEDS: ExtraEvent[] = [
+    {
+        // 広報わこう由来。取得経路の保険（成功時は同日・同名で重複排除され1件になる）
+        title: 'クリスタルベル演奏会',
+        url: 'https://www.city.wako.lg.jp/shisei/koho/1007375/1007376/index.html',
+        date: '2026-12-22',
+        categories: ['催し', '音楽'],
+        source: '広報わこう',
+        description: '12月22日（火）、南子育て世代包括支援センター。詳細は広報わこう（PDF）でご確認ください。',
+    },
     {
         title: '自然酒「五人娘」飲み比べ会',
         url: 'https://note.com/lofty_lion4616/n/n6aacaaf4ed86',
@@ -95,12 +125,9 @@ export function keitoraDates(from: Date, count: number): { date: string; nth: nu
 export async function crawlKeitora(today: string): Promise<ExtraEvent[]> {
     const pageUrl = 'https://www.city.wako.lg.jp/machizukuri/nogyo/1003515/1003516.html';
     let pageText = '';
-    try {
-        const res = await fetch(pageUrl, { signal: AbortSignal.timeout(15000) });
-        if (res.ok) pageText = normalizeDigits(await res.text());
-    } catch {
-        // 取得失敗時は生成のみ（中止判定なし）
-    }
+    const res = await fetchWithLog('Keitora-ichi page', pageUrl, 15000);
+    // 取得失敗時は生成のみ（中止判定なし）。失敗自体は fetchWithLog がログに残す
+    if (res) pageText = normalizeDigits(await res.text());
     // ページ自体が無くなっていたら生成しない（取得成功かつ軽トラ市の言及なし）
     if (pageText && !pageText.includes('軽トラ市')) return [];
 
@@ -136,10 +163,14 @@ export function parseNabeDate(html: string): string | null {
 
 export async function crawlNabe(today: string): Promise<ExtraEvent[]> {
     const url = 'https://wako-sci.or.jp/nabe/';
-    const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
-    if (!res.ok) return [];
+    const res = await fetchWithLog('Hokkori-nabe page', url, 15000);
+    if (!res) return [];
     const date = parseNabeDate(await res.text());
-    if (!date || date < today) return [];
+    if (!date) {
+        console.warn('[extraSources] Hokkori-nabe: 開催日を解析できませんでした（手動シードで補完）');
+        return [];
+    }
+    if (date < today) return [];
     return [{
         title: 'わこうのほっこり鍋 with 泣き相撲 和光場所',
         url,
@@ -172,6 +203,7 @@ export function parseKohoText(pages: string[], today: string, pdfUrl: string): E
             const line = lines[i];
             if (!KOHO_KEYWORDS.test(line) || KOHO_EXCLUDE.test(line)) continue;
             if (line.length > 70) continue; // 本文の長文行はタイトルではない
+            if (/^[～〜]/.test(line)) continue; // 「～副題～」行は単独イベントではない（段組み混線の誤抽出）
 
             // 日付は同じ行〜2行先まで（「日 12月16日（水）」形式）
             const scope = lines.slice(i, i + 3).join(' ');
@@ -186,9 +218,10 @@ export function parseKohoText(pages: string[], today: string, pdfUrl: string): E
                 d = new Date(year, month - 1, day);
             }
             const date = ymd(d);
-            // 過去7日〜未来120日の範囲外は捨てる（誤抽出対策）
+            // 過去分と未来120日超は捨てる（月刊誌のため過去分は掲載しても意味が薄く、
+            // 新着バッジが過去イベントに付くのを防ぐ。誤抽出対策も兼ねる）
             const diffDays = Math.round((d.getTime() - todayDate.getTime()) / 86400000);
-            if (diffDays < -7 || diffDays > 120) continue;
+            if (diffDays < 0 || diffDays > 120) continue;
 
             const title = line
                 .replace(/^[・●○■□▶▸\-―\s]+/, '')
@@ -215,8 +248,8 @@ export function parseKohoText(pages: string[], today: string, pdfUrl: string): E
 
 export async function crawlKoho(today: string): Promise<ExtraEvent[]> {
     const entryUrl = 'https://www.city.wako.lg.jp/shisei/koho/1007375/1007376/index.html';
-    const entryRes = await fetch(entryUrl, { signal: AbortSignal.timeout(15000) });
-    if (!entryRes.ok) return [];
+    const entryRes = await fetchWithLog('Koho Wako entry', entryUrl, 15000);
+    if (!entryRes) return [];
     const entryHtml = await entryRes.text();
 
     // 入口から最新年のバックナンバーページを辿る（令和N年の最大）
@@ -231,23 +264,66 @@ export async function crawlKoho(today: string): Promise<ExtraEvent[]> {
             backnumberUrl = new URL(a.href, entryUrl).href;
         }
     }
-    if (!backnumberUrl) return [];
+    if (!backnumberUrl) {
+        console.warn('[extraSources] Koho Wako: バックナンバーページへのリンクが見つかりません（入口ページの構造変更の可能性）');
+        return [];
+    }
 
-    const bnRes = await fetch(backnumberUrl, { signal: AbortSignal.timeout(15000) });
-    if (!bnRes.ok) return [];
+    const bnRes = await fetchWithLog('Koho Wako backnumber', backnumberUrl, 15000);
+    if (!bnRes) return [];
     const bnHtml = await bnRes.text();
     // 新しい号が先頭に並ぶ前提で最初のPDFリンクを最新号とする
     const pdfMatch = bnHtml.match(/href="([^"]+\.pdf)"/i);
-    if (!pdfMatch) return [];
+    if (!pdfMatch) {
+        console.warn(`[extraSources] Koho Wako: PDFリンクが見つかりません ${backnumberUrl}`);
+        return [];
+    }
     const pdfUrl = new URL(pdfMatch[1], backnumberUrl).href;
 
-    const pdfRes = await fetch(pdfUrl, { signal: AbortSignal.timeout(60000) });
-    if (!pdfRes.ok) return [];
+    const pdfRes = await fetchWithLog('Koho Wako PDF', pdfUrl, 60000);
+    if (!pdfRes) return [];
     const buf = new Uint8Array(await pdfRes.arrayBuffer());
+    console.log(`[extraSources] Koho Wako: PDF取得 ${pdfUrl} (${buf.byteLength} bytes)`);
 
+    // unpdf は 1.8 以降 Node>=22 必須（同梱PDF.jsが Iterator グローバルを使う）。
+    // GitHub Actions は Node 20 のため package.json で 1.7.0 に固定している。上げないこと。
     const { extractText, getDocumentProxy } = await import('unpdf');
     const pdf = await getDocumentProxy(buf);
     const { text } = await extractText(pdf, { mergePages: false });
     const pages = Array.isArray(text) ? text : [text];
-    return parseKohoText(pages, today, pdfUrl);
+    const events = parseKohoText(pages, today, pdfUrl);
+    console.log(`[extraSources] Koho Wako: ${pages.length}ページから${events.length}件抽出`);
+    if (events.length === 0) {
+        console.warn('[extraSources] Koho Wako: 抽出0件。PDFの形式変更かパーサーの取りこぼしを確認してください');
+    }
+    return events;
+}
+
+// 広報わこう由来イベントの重複抑制。
+// 広報は短縮タイトル（例:「昭和歌謡コンサート」）や日付ずれ（例: 東京音楽大学ピアノ研究会
+// 広報1/8・サンアゼリア1/6）があり、日付+タイトル完全一致の重複排除では防げない。
+// 他ソースに同名（包含関係含む）イベントが±7日以内にあれば、公式側を優先して広報側を落とす。
+export function suppressKohoDuplicates<T extends { title: string; date: string; source: string }>(events: T[]): T[] {
+    const normalize = (t: string) => t
+        .replace(/[\s　]/g, '')
+        .replace(/[（(][^）)]*[）)]/g, '')
+        .replace(/[「」『』""!！。、,，・~〜\-]/g, '')
+        .toLowerCase();
+    const others = events.filter((e) => e.source !== '広報わこう');
+    return events.filter((ev) => {
+        if (ev.source !== '広報わこう') return true;
+        const norm = normalize(ev.title);
+        if (norm.length < 6) return true;
+        const evTime = new Date(`${ev.date}T00:00:00`).getTime();
+        const dup = others.find((o) => {
+            if (Math.abs(new Date(`${o.date}T00:00:00`).getTime() - evTime) > 7 * 86400000) return false;
+            const oNorm = normalize(o.title);
+            return oNorm.length >= 6 && (oNorm.includes(norm) || norm.includes(oNorm));
+        });
+        if (dup) {
+            console.log(`[extraSources] Koho Wako: 重複抑制 ${ev.date}「${ev.title}」← ${dup.date}「${dup.title}」(${dup.source})`);
+            return false;
+        }
+        return true;
+    });
 }
