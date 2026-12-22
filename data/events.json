@@ -113,19 +113,6 @@
     "firstSeenAt": "2026-12-16"
   },
   {
-    "title": "【ぼうけん広場】12月18日（金） ぷちプレーパーク",
-    "url": "https://wapia.jp/playpark/",
-    "date": "2026-12-18",
-    "categories": [
-      "わぴあ",
-      "屋内"
-    ],
-    "source": "わぴあ",
-    "imageUrl": "https://wapia.jp/wp-content/uploads/2024/12/image0-320x227.png",
-    "description": "執筆者 wapia_main | 26年12月06日 | イベント ■持ち物：汚れてもいい服、着替えの洋服（必要であれば）、水分補給できるもの ■担当講師：猪瀬 知順（NPO法人 わこう子育てネットワーク）",
-    "firstSeenAt": "2026-12-07"
-  },
-  {
     "title": "第4回 大きな蚤の市",
     "url": "https://okina-nominoichi.com/",
     "date": "2026-12-19",
@@ -152,6 +139,19 @@
     "imageUrl": null,
     "description": null,
     "firstSeenAt": "2026-12-03"
+  },
+  {
+    "title": "クリスタルベル演奏会",
+    "url": "https://www.city.wako.lg.jp/shisei/koho/1007375/1007376/index.html",
+    "date": "2026-12-22",
+    "categories": [
+      "催し",
+      "音楽"
+    ],
+    "source": "広報わこう",
+    "description": "広報わこうをPDF形式でご覧いただけます。 広報わこうは、毎月1回1日に発行し、ポスティングによる全戸配布で皆さんのご家庭にお届けしています。 毎月1日までにお手元に届かない場合は、下記担当までご連絡ください。 企画部 秘書広報課 シティプロモーション担当 〒351-0192 和光市広沢1-5 市役所3階 電話番号：048-424-9091 ファクス番号：048-464-8822 お問い合わせは専用フォームをご利用ください。",
+    "imageUrl": "https://www.city.wako.lg.jp/_template_/_site_/_default_/_res/images/sns/ogimage.png",
+    "firstSeenAt": "2026-12-22"
   },
   {
     "title": "理化学研究所 子ども科学教室",
@@ -388,6 +388,19 @@
     "firstSeenAt": "2026-12-21"
   },
   {
+    "title": "【市民プール】大きいプールで遊ぼう！水遊び持ち込みOK 1月11日（月・祝）",
+    "url": "https://wapia.jp/mizuasobimotikomi/",
+    "date": "2027-01-11",
+    "categories": [
+      "わぴあ",
+      "屋内"
+    ],
+    "source": "わぴあ",
+    "imageUrl": "https://wapia.jp/wp-content/uploads/2026/11/26%E5%B9%B4_%E5%A4%A7%E3%81%8D%E3%81%AA%E3%83%97%E3%83%BC%E3%83%AB%E3%81%A7%E9%81%8A%E3%81%BC%E3%81%86%EF%BC%81%E6%B0%B4%E9%81%8A%E3%81%B3%E6%8C%81%E3%81%A1%E8%BE%BC%E3%81%BFOK202611_-e1793758910438-320x227.jpg",
+    "description": "執筆者 wapia_main | 26年12月21日 | 和光市民プール , イベント 浮き輪・シャチ・水鉄砲・ビーチボール など、水遊びで使う物が持ち込み使用可能となります！！ ※以下に該当する持込はご遠慮ください。 （下記事項以外もスタッフの指示・判断には従ってください）",
+    "firstSeenAt": "2026-12-22"
+  },
+  {
     "title": "森のたき火カフェ",
     "url": "https://www.seibu-green.co.jp/wako-jurin/event/",
     "date": "2027-01-11",
@@ -425,32 +438,6 @@
     "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
   },
   {
-    "title": "【児童センター】 1月18日（月）キッズパークdeママリフレッシュ",
-    "url": "https://wapia.jp/mamarihu/",
-    "date": "2027-01-18",
-    "categories": [
-      "わぴあ",
-      "屋内"
-    ],
-    "source": "わぴあ",
-    "imageUrl": "https://wapia.jp/wp-content/uploads/2026/06/%E4%BC%81%E7%94%BB_%E3%83%9E%E3%83%9E%E3%83%AA%E3%83%95_202608-e1784084903917-320x227.jpg",
-    "description": "執筆者 wapia_main | 26年12月07日 | イベント 大人気の本プログラム！ 1歳～２歳のお子さまにおすすめです♪ あそびを通して、スポーツ能力を高めるためのヒントがたくさん！！ 講師と気軽に話をしたり、保育士が常駐しているので子育て中の小さな心配ごとの相談も！",
-    "firstSeenAt": "2026-12-08"
-  },
-  {
-    "title": "【児童センター】 1月18日 （月）室内キッズパークINシアターアリーナ",
-    "url": "https://wapia.jp/situnaiplaypark/",
-    "date": "2027-01-18",
-    "categories": [
-      "わぴあ",
-      "屋内"
-    ],
-    "source": "わぴあ",
-    "imageUrl": "https://wapia.jp/wp-content/uploads/2026/07/%E4%BC%81%E7%94%BB_%E5%AE%A4%E5%86%85_202608--e1784083327947-320x227.jpg",
-    "description": "執筆者 wapia_main | 26年12月07日 | イベント ※対象年齢以外のお子様も参加はできますが、特別プログラムの為、9：45～の「キッズパークdeママリフレッシュ」へのご参加をお勧めいたします。（ご参加される場合のお子様の安全確保は保護者の方にお願いしております。）",
-    "firstSeenAt": "2026-12-08"
-  },
-  {
     "title": "【児童センター】1月19日（火）読み聞かせ会",
     "url": "https://wapia.jp/yomikikasekai/",
     "date": "2027-01-19",
@@ -473,6 +460,45 @@
     "source": "サンアゼリア",
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/01/270120チラシ表-212x300.jpg",
     "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。"
+  },
+  {
+    "title": "【ぼうけん広場】1月23日（土） プレーパーク",
+    "url": "https://wapia.jp/playpark/",
+    "date": "2027-01-23",
+    "categories": [
+      "わぴあ",
+      "屋内"
+    ],
+    "source": "わぴあ",
+    "imageUrl": "https://wapia.jp/wp-content/uploads/2024/12/image0-320x227.png",
+    "description": "執筆者 wapia_main | 26年12月21日 | イベント ■持ち物：汚れてもいい服、着替えの洋服（必要であれば）、水分補給できるもの ■担当講師：猪瀬 知順（NPO法人 わこう子育てネットワーク）",
+    "firstSeenAt": "2026-12-22"
+  },
+  {
+    "title": "【児童センター】ママサークル 1月26日（火） ～ヨガ～",
+    "url": "https://wapia.jp/mamasakuru/",
+    "date": "2027-01-26",
+    "categories": [
+      "わぴあ",
+      "屋内"
+    ],
+    "source": "わぴあ",
+    "imageUrl": "https://wapia.jp/wp-content/uploads/2024/12/image0-4-320x227.jpeg",
+    "description": "執筆者 wapia_main | 26年12月21日 | イベント 「辛い」ではなく「整えるトレーニング」で、痛みの改善やお腹周りを引き締めたい方にオススメです。 ※ イベントのご予約にはe-moshicom（イー・モシコム）の新規会員登録が必要です。",
+    "firstSeenAt": "2026-12-22"
+  },
+  {
+    "title": "【児童センター】1月27日（水）子連れdeママエクササイズ",
+    "url": "https://wapia.jp/mamaekusa/",
+    "date": "2027-01-27",
+    "categories": [
+      "わぴあ",
+      "屋内"
+    ],
+    "source": "わぴあ",
+    "imageUrl": "https://wapia.jp/wp-content/uploads/2024/10/Green-and-White-Modern-Travel-Youtube-Thumbnail%E3%81%AE%E3%82%B3%E3%83%94%E3%83%BC-320x227.jpeg",
+    "description": "執筆者 wapia_main | 26年12月21日 | イベント お母さんのココロとカラダの健康を支えたい！多くのママに元気を届けたい！他のママともたくさん知り合ってもらいたい！ ≪持 ち 物 ≫ 親子ともに水分補給ができるもの、バスタオル（お子さんの布団用なので必要な方のみ）、動きやすい服装で",
+    "firstSeenAt": "2026-12-22"
   },
   {
     "title": "わこ産 軽トラ市",
@@ -525,6 +551,19 @@
     "firstSeenAt": "2026-12-21"
   },
   {
+    "title": "健康ディスコ教室「ディスコを楽しむ講座」",
+    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004909/1009733/1012882.html",
+    "date": "2027-02-04",
+    "categories": [
+      "講座・教室（学ぶ・聞く）",
+      "事前申込必要"
+    ],
+    "source": "和光市公式",
+    "description": "3月14日開催決定「スーパー公民館ディスコ」で流す予定の曲を使い、練習も兼ねて楽しく踊ります。 踊ってみたいけれどディスコ曲を知らないあなたも、誰でもレッツダンス！！ 1月4日（月曜）9時00分～20日（水曜）23時59分 電子申請・電話・窓口にて",
+    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/012/882/disco.png",
+    "firstSeenAt": "2026-12-22"
+  },
+  {
     "title": "サンアゼリア寄席 志ん輔三昧　古今亭志ん輔",
     "url": "https://www.sunazalea.or.jp/event/20270204-%e3%82%b5%e3%83%b3%e3%82%a2%e3%82%bc%e3%83%aa%e3%82%a2%e5%af%84%e5%b8%ad-%e5%bf%97%e3%82%93%e8%bc%94%e4%b8%89%e6%98%a7%e3%80%80%e5%8f%a4%e4%bb%8a%e4%ba%ad%e5%bf%97%e3%82%93%e8%bc%94/",
     "date": "2027-02-04",
@@ -546,6 +585,19 @@
     "description": "和光市では、近年増加する犯罪の状況やその対策、地域での防犯について理解を深め、地域や学校区域で中心となって防犯活動できる人材を育成することを目的に、市内在住・在勤・在学の方を対象に和光市防犯リーダー養成講座を開催しています。 和光市防犯リーダー養成講座全3回のうち2回以上受講された方には、防犯について学習された証明として修了証をお渡ししています。",
     "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/002/728/wakoucchi.jpg",
     "firstSeenAt": "2026-12-16"
+  },
+  {
+    "title": "歴史講座「大和町から和光市へ～ 資料で見る小軍都からの変遷～」",
+    "url": "https://www.city.wako.lg.jp/kosodate/shogaigakushu/1004864/1004909/1009733/1014186.html",
+    "date": "2027-02-06",
+    "categories": [
+      "講座・教室（学ぶ・聞く）",
+      "事前申込必要"
+    ],
+    "source": "和光市公式",
+    "description": "和光市の今の街並みはいかにしてできたのか。その変遷を資料でたどります。 ※2日間で完結する講座です。両日ともご参加が可能であることをご確認のうえ、お申込みください。 講座の他に、令和9年1月30日（土曜）～2月6日（土曜）まで 南公民館ロビーにて講座で使用する資料を展示。 講師による展示解説日（予定） 1月30日（土曜）12時30分～14時30分 1月31日（日曜）10時00分～12時00分、12時30分～15時00分 2月2日 （火曜）10時00分～12時00分、12時30分～15時00分 2月5日 （土曜）12時30分～15時00分 2月6日 （日曜）10時00分～12時00分、12時30分～15時00分 ※展示解説の申込は不要です。",
+    "imageUrl": "https://www.city.wako.lg.jp/_res/projects/default_project/_page_/001/014/186/r8rekikouza.jpg",
+    "firstSeenAt": "2026-12-22"
   },
   {
     "title": "【本館】2月のブックスタート",
@@ -607,6 +659,30 @@
     "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/01/A4たて_表面_わこう歌声チラシ._第8弾_001_page-0001-213x300.jpg",
     "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
     "firstSeenAt": "2026-12-21"
+  },
+  {
+    "title": "オペラ彩第43回定期公演 オペラ彩スペシャルコンサート名場面集 ～オペラからオペレッタまで～",
+    "url": "https://www.sunazalea.or.jp/event/20270307-%e3%82%aa%e3%83%9a%e3%83%a9%e5%bd%a9%e7%ac%ac43%e5%9b%9e%e5%ae%9a%e6%9c%9f%e5%85%ac%e6%bc%94-%e3%82%aa%e3%83%9a%e3%83%a9%e5%bd%a9%e3%82%b9%e3%83%9a%e3%82%b7%e3%83%a3%e3%83%ab%e3%82%b3%e3%83%b3/",
+    "date": "2027-03-06",
+    "categories": [
+      "大ホール"
+    ],
+    "source": "サンアゼリア",
+    "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/03/オペラ彩第43回仮チラシ-212x300.jpg",
+    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
+    "firstSeenAt": "2026-12-22"
+  },
+  {
+    "title": "オペラ彩第43回定期公演 オペラ彩スペシャルコンサート名場面集 ～オペラからオペレッタまで～",
+    "url": "https://www.sunazalea.or.jp/event/20270307-%e3%82%aa%e3%83%9a%e3%83%a9%e5%bd%a9%e7%ac%ac43%e5%9b%9e%e5%ae%9a%e6%9c%9f%e5%85%ac%e6%bc%94-%e3%82%aa%e3%83%9a%e3%83%a9%e5%bd%a9%e3%82%b9%e3%83%9a%e3%82%b7%e3%83%a3%e3%83%ab%e3%82%b3%e3%83%b3/",
+    "date": "2027-03-07",
+    "categories": [
+      "大ホール"
+    ],
+    "source": "サンアゼリア",
+    "imageUrl": "https://www.sunazalea.or.jp/wp-content/uploads/2027/03/オペラ彩第43回仮チラシ-212x300.jpg",
+    "description": "埼玉県和光市にある文化センター「サンアゼリア」のホームページです。公演情報や施設利用案内などを掲載しております。",
+    "firstSeenAt": "2026-12-22"
   },
   {
     "title": "管絃樂團“響”第39回定期演奏会",
