@@ -24,6 +24,14 @@ type Status =
     | 'unsupported';
 
 function detectStatus(): Status {
+    try {
+        return detectStatusInner();
+    } catch {
+        return 'unsupported';
+    }
+}
+
+function detectStatusInner(): Status {
     if (!VAPID_PUBLIC_KEY) return 'unsupported';
     const ua = navigator.userAgent;
     const isIOS =
@@ -34,7 +42,7 @@ function detectStatus(): Status {
         (navigator as unknown as { standalone?: boolean }).standalone === true;
 
     if (isIOS && !isStandalone) return 'ios-needs-install';
-    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return 'unsupported';
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return 'unsupported';
     if (Notification.permission === 'denied') return 'denied';
     return 'off'; // 購読状態は非同期で確認して更新する
 }
@@ -50,8 +58,12 @@ export const PushSubscribe: React.FC = () => {
         setStatus(initial);
         if (initial !== 'off' && initial !== 'denied') return;
         navigator.serviceWorker
-            .register('/sw.js')
-            .then((reg) => reg.pushManager.getSubscription())
+            .register('/sw.js', { updateViaCache: 'none' })
+            .then((reg) => {
+                // 古いService Workerが残らないよう、開くたびに更新を確認する
+                reg.update().catch(() => {});
+                return reg.pushManager.getSubscription();
+            })
             .then((sub) => setStatus(sub ? 'on' : 'off'))
             .catch(() => setStatus('unsupported'));
     }, []);

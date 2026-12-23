@@ -41,9 +41,13 @@ export default function ClientPage({ events, intro, showDateFilters = false }: C
         if (param && (valid as string[]).includes(param)) {
             setDateFilter(param as DateFilter);
         } else {
-            const saved = sessionStorage.getItem('wako:dateFilter');
-            if (saved && (valid as string[]).includes(saved)) {
-                setDateFilter(saved as DateFilter);
+            try {
+                const saved = sessionStorage.getItem('wako:dateFilter');
+                if (saved && (valid as string[]).includes(saved)) {
+                    setDateFilter(saved as DateFilter);
+                }
+            } catch {
+                // sessionStorageが使えない環境では初期表示のまま
             }
         }
         filterReady.current = true;
@@ -52,7 +56,11 @@ export default function ClientPage({ events, intro, showDateFilters = false }: C
     // フィルターの保持：選択をURLとセッションに書き戻す
     useEffect(() => {
         if (!showDateFilters || !filterReady.current) return;
-        sessionStorage.setItem('wako:dateFilter', dateFilter);
+        try {
+            sessionStorage.setItem('wako:dateFilter', dateFilter);
+        } catch {
+            // 保存できなくてもフィルター自体は動作させる
+        }
         const url = new URL(window.location.href);
         if (dateFilter === 'all') {
             url.searchParams.delete('filter');
@@ -331,7 +339,7 @@ export default function ClientPage({ events, intro, showDateFilters = false }: C
                         データ提供元: 和光市公式 / サンアゼリア / 和光市商工会 / 和光樹林公園 / 和光市図書館 / わぴあ / 号外NET 朝霞・和光 / 和光子育てネットワーク
                     </p>
                     <p className="text-gray-300 text-xs mt-4">
-                        Last updated: {new Date().toLocaleDateString('ja-JP')}
+                        Last updated: {today.replaceAll('-', '/')}
                     </p>
                 </footer>
             </div>

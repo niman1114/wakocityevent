@@ -1,4 +1,13 @@
 // Web Push service worker for 和光市のイベント情報
+// キャッシュは持たない（古い画面を配らないため）。更新時は即座に切り替える。
+self.addEventListener('install', () => {
+    self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+    event.waitUntil(self.clients.claim());
+});
+
 self.addEventListener('push', (event) => {
     let data = { title: '和光市のイベント情報', body: '新しいイベントが追加されました', url: '/' };
     try {
