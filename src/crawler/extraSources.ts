@@ -232,6 +232,17 @@ export function parseKohoText(pages: string[], today: string, pdfUrl: string): E
             if (seen.has(key)) continue;
             seen.add(key);
 
+            // タイトル行の周辺から会場・時間などの行だけ拾って説明に足す
+            // （段組み混線があるため、項目名を含む短い行に限る）
+            const details = lines
+                .slice(i, i + 6)
+                .filter((l) => l !== line && l.length <= 60)
+                .filter((l) => /(場所|会場|時間|申込|申し込み|参加費|対象|定員|入場)/.test(l))
+                .slice(0, 3);
+            const description =
+                (details.length > 0 ? details.join('／') + '。' : '') +
+                '広報わこう掲載の催しです。詳細は広報紙（PDF）でご確認ください。';
+
             events.push({
                 title,
                 // 同一PDFでも詳細ページのslugが衝突しないようタイトル断片を付ける
@@ -239,7 +250,7 @@ export function parseKohoText(pages: string[], today: string, pdfUrl: string): E
                 date,
                 categories: ['催し'],
                 source: '広報わこう',
-                description: '広報わこう掲載の催しです。会場・時間などの詳細は広報紙（PDF）でご確認ください。',
+                description,
             });
         }
     }

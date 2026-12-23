@@ -704,6 +704,8 @@ async function crawl() {
                         date: dateStr,
                         categories: ['催し', 'フリーマーケット', '屋外'],
                         source: '大きな蚤の市',
+                        // 公式サイトはSPAで説明文が取得できないため定型文を入れる
+                        description: '和光樹林公園 多目的広場で開催される蚤の市。家具・雑貨・古道具などのお店が並びます。入場無料。主催: Wormhole Furniture。開催時間・雨天時の扱いなどの最新情報は公式サイトでご確認ください。',
                         imageUrl: null
                     });
                 }
