@@ -119,11 +119,22 @@ async function crawl() {
         // --- Crawl Sun Azalea ---
         console.log('Starting Sun Azalea crawler...');
         try {
-            await page.goto('https://www.sunazalea.or.jp/event/');
+            // 一覧取得に失敗するとサンアゼリア由来が丸ごと消える
+            // （2026-12-24確認: ピアノ研究会1/6が欠落し、広報わこうの誤日付1/8だけが残った）。
+            // domcontentloaded＋リトライで一時的な遅延・タイムアウトを吸収する。
+            let azaleaLoaded = false;
+            for (let attempt = 1; attempt <= 3 && !azaleaLoaded; attempt++) {
+                try {
+                    await page.goto('https://www.sunazalea.or.jp/event/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+                    await page.waitForSelector('ul.index li.record', { timeout: 30000 });
+                    azaleaLoaded = true;
+                } catch (e) {
+                    console.error(`Sun Azalea list load failed (attempt ${attempt}/3):`, e);
+                    if (attempt < 3) await page.waitForTimeout(3000);
+                }
+            }
+            if (!azaleaLoaded) throw new Error('Sun Azalea event list could not be loaded after 3 attempts');
             console.log('Navigated to Sun Azalea event page');
-
-            // Wait for content
-            await page.waitForSelector('ul.index li.record');
 
             const azaleaEvents = await page.$$eval('ul.index li.record', (elements) => {
                 return elements.map(el => {
